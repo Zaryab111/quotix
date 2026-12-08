@@ -662,9 +662,14 @@ document.querySelectorAll('.btn,.nav .login').forEach(b=>{
       lenses.push({lb:host,chars,txt});row.push(...chars)});
     ln.setAttribute('aria-hidden','true');row.blue=!!ln.querySelector('em');return row});
   const all=rows.flat(),L={x:0,y:0,tx:0,ty:0,k:0,tk:0,raf:0};
-  const measure=()=>{const hr=h1.getBoundingClientRect();all.forEach(c=>{const r=c.el.getBoundingClientRect();
+  // layout numbers (offsetLeft/Top), not screen rects: they ignore the lens's own transforms, so a re-measure mid-hover can't drift,
+  // and each letter scales about the exact centre the spacing maths uses, so neighbours keep their gaps under the glass
+  const measure=()=>{all.forEach(c=>{
     const cs=getComputedStyle(c.el),ml=parseFloat(cs.marginLeft)||0,mr=parseFloat(cs.marginRight)||0,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
-    c.p=parseFloat(cs.paddingLeft)||0;c.w=c.el.offsetWidth+ml+mr;c.cx=(r.left-hr.left)/scale-ml+c.w/2;c.cy=(r.top-hr.top)/scale+pt+(c.el.offsetHeight-pt-pb)/2})};
+    c.p=parseFloat(cs.paddingLeft)||0;c.w=c.el.offsetWidth+ml+mr;c.cx=c.el.offsetLeft+c.p+c.w/2;c.cy=c.el.offsetTop+pt+(c.el.offsetHeight-pt-pb)/2;
+    c.el.style.transformOrigin=(c.p+c.w/2).toFixed(2)+'px 53%';
+    // the tight tracking and kerning pull letters together; scaled up under the lens they'd pull harder, so that much is paid back as space
+    c.t=Math.max(0,-(parseFloat(cs.letterSpacing)||0))+Math.max(0,-(mr+c.p))})};
   const tick=()=>{L.x+=(L.tx-L.x)*.16;L.y+=(L.ty-L.y)*.16;L.k+=(L.tk-L.k)*.1;
     const A=.22*L.k,SX=64,SY=50;
     // the lens also carries ink: the black rows pick up the brand blue, the blue row picks up black, only under the glass
@@ -676,14 +681,14 @@ document.querySelectorAll('.btn,.nav .login').forEach(b=>{
       row.forEach(c=>{const e=c.el,x0=c.cx-c.w/2-c.p,x2=c.cx+c.w/2+c.p,t0=tAt(x0,c.cy),t1=tAt(c.cx,c.cy),t2=tAt(x2,c.cy);
         if(Math.max(t0,t1,t2)<.01){if(e.style.backgroundImage){e.style.backgroundImage='';e.style.webkitBackgroundClip='';e.style.backgroundClip='';e.style.color=''}return}
         e.style.backgroundImage=`linear-gradient(90deg,${mix(t0)},${mix(t1)},${mix(t2)})`;e.style.webkitBackgroundClip='text';e.style.backgroundClip='text';e.style.color='transparent'});
-      let W=0,G=0;row.forEach((c,i)=>{W+=c.w;G+=c.w*g[i]});
-      let cum=0;row.forEach((c,i)=>{const m=1+g[i]-G/W,ex=c.w*(m-1),o=cum+ex/2;cum+=ex;
+      let W=0,G=0;row.forEach((c,i)=>{W+=c.w+c.t;G+=(c.w+c.t)*g[i]});
+      let cum=0;row.forEach((c,i)=>{const m=1+g[i]-G/W,ex=(c.w+c.t)*(m-1),o=cum+ex/2;cum+=ex;
         c.el.style.transform=L.k<.002?'':`translateX(${o.toFixed(2)}px) scale(${m.toFixed(4)})`})});
     L.raf=(Math.abs(L.k-L.tk)>.002||Math.abs(L.x-L.tx)>.1||Math.abs(L.y-L.ty)>.1)?requestAnimationFrame(tick):0};
   const go=()=>{if(!L.raf)L.raf=requestAnimationFrame(tick)};
   const at=e=>{const r=h1.getBoundingClientRect();return[(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]};
-  // measure with the lens at rest, so the letters' own transforms never skew the numbers
-  h1.addEventListener('pointerenter',e=>{if(L.k<.002){all.forEach(c=>c.el.style.transform='');measure()}const[x,y]=at(e);if(L.k<.002){L.x=x;L.y=y}L.tx=x;L.ty=y;L.tk=1;go()});
+  // measure on every entry (kerning and the font may have settled since the last one)
+  h1.addEventListener('pointerenter',e=>{measure();if(L.k<.002)all.forEach(c=>c.el.style.transform='');const[x,y]=at(e);if(L.k<.002){L.x=x;L.y=y}L.tx=x;L.ty=y;L.tk=1;go()});
   h1.addEventListener('pointermove',e=>{const[x,y]=at(e);L.tx=x;L.ty=y;go()});
   h1.addEventListener('pointerleave',()=>{L.tk=0;go()});
 })();
