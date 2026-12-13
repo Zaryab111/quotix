@@ -582,6 +582,188 @@ input:not([type=range]),textarea{cursor:text}
 [data-go],a,button,select,label[for]{cursor:pointer}
 .gsl{cursor:grab}.gsl.drag{cursor:grabbing}
 
+/* ---------- live sandbox ---------- */
+.cvs{height:720px;overflow:hidden}
+.sbx{position:absolute;inset:0;display:grid;grid-template-rows:60px 1fr 134px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}
+.sb-top{display:flex;align-items:center;gap:16px;padding:0 14px 0 22px;background:rgba(255,255,255,.92);border-bottom:1px solid #EBEEF2;border-radius:24px 24px 0 0;position:relative;z-index:3}
+.sb-name{flex:1;display:flex;align-items:center;gap:10px;min-width:0}
+.sb-name b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.sb-draft{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;background:#F2F4F7;font-size:11.5px;font-weight:600;color:var(--sub)}
+.sb-draft i{width:6px;height:6px;border-radius:50%;background:#E8A23A}
+.sb-steps{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;height:36px;padding:3px;border-radius:10px;background:#F2F4F7}
+.sb-steps button{position:relative;z-index:1;border:0;background:none;padding:0 18px;font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--sub);cursor:pointer;transition:color .35s var(--soft)}
+.sb-steps button[aria-selected=true],.sb-steps button:hover{color:var(--ink)}
+.sb-steps .tp{position:absolute;top:3px;bottom:3px;left:3px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.10),0 0 0 1px rgba(16,24,40,.04)}
+.sb-run{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 13px;border:0;border-radius:10px;background:var(--blue);color:#fff;
+  font:600 13.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.15),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .3s var(--out),box-shadow .3s var(--soft)}
+.sb-run svg{width:13px;height:13px;fill:#fff}
+.sb-run:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(37,99,235,.7),inset 0 1px 0 rgba(255,255,255,.2)}
+.sb-name,.sb-run{min-width:150px}
+.sb-name{max-width:260px}
+.sb-top{display:grid;grid-template-columns:1fr auto 1fr}
+.sb-run{justify-self:end;min-width:0}
+.sb-body{position:relative;min-height:0}
+.sb-view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s var(--soft),visibility 0s .35s}
+.sb-view.on{opacity:1;visibility:visible;transition:opacity .35s var(--soft)}
+
+/* canvas */
+.sb-flow{overflow:hidden;cursor:grab;touch-action:none}
+.sb-flow.grab{cursor:grabbing}
+.sb-world{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .6s var(--out),opacity .22s var(--soft)}
+.sb-world.out{opacity:0}
+.sb-wires{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+.sb-wires path{fill:none}
+.sb-wires .w{stroke:#B4BDCA;stroke-width:1.6;transition:opacity .4s var(--soft)}
+.sb-wires .w.ds{stroke-dasharray:5 5}
+.sb-wires .w.off{opacity:.35}
+.sb-wires .wl{stroke:var(--blue);stroke-width:2.2;stroke-linecap:round}
+.sb-n{position:absolute;cursor:pointer;animation:nin .6s var(--out) both;animation-delay:calc(var(--i)*45ms)}
+.sb-world.in .sb-n{animation:none}
+@keyframes nin{from{opacity:0;transform:translateY(8px) scale(.92)}}
+.sb-n .bd{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#F7F9FC);
+  border:1.5px solid var(--idle);box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 12px rgba(16,24,40,.06),inset 0 1px 0 #fff;
+  transition:transform .35s var(--out),border-color .35s var(--soft),box-shadow .35s var(--soft),opacity .4s var(--soft)}
+.k-start .bd{border-radius:29px 14px 14px 29px}.k-end .bd{border-radius:14px 29px 29px 14px}
+.k-rule .bd,.k-bundle .bd{border-radius:50%}.k-cond .bd,.k-branch .bd{border-radius:14px}
+.k-page .bd{border-radius:27px;justify-content:flex-start;padding-left:16px;gap:7px}
+.sb-n .ic{width:26px;height:26px;fill:var(--c);opacity:.5;transition:opacity .35s var(--soft)}
+.k-page .ic{width:21px;height:21px}
+.sb-n .cnt{width:24px;height:24px;border-radius:12px;background:#F0F3F7;box-shadow:inset 0 0 0 1px #E2E7EE;font-size:12px;font-weight:700;display:grid;place-items:center}
+.sb-n .qs{font-size:11.5px;font-weight:600;color:var(--sub)}
+.sb-n .nst{position:absolute;right:8px;bottom:7px;width:11px;height:11px;fill:var(--blue);opacity:0;transform:scale(.4);transition:opacity .3s var(--soft),transform .45s var(--out)}
+.k-rule .nst,.k-bundle .nst{right:10px;bottom:10px}.k-page .nst{right:14px;bottom:auto;top:calc(50% - 6px)}
+.sb-n .pin{position:absolute;left:-3px;top:calc(50% - 8px);width:5px;height:16px;border-radius:3px;background:var(--port);z-index:1}
+.sb-n .po{position:absolute;right:-6px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--port);z-index:1;transition:border-color .35s var(--soft)}
+.sb-n .ol{position:absolute;left:calc(100% + 9px);font-size:10.5px;font-weight:600;color:var(--sub);white-space:nowrap}
+.sb-n .bolt{position:absolute;left:-19px;top:calc(50% - 6px);width:12px;height:12px;fill:#E8620F}
+.sb-n .lb{position:absolute;top:calc(100% + 9px);left:50%;width:150px;margin-left:-75px;text-align:center;pointer-events:none}
+.sb-n .lb b{display:block;font-size:13px;line-height:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.sb-n .lb span{display:block;margin-top:1px;font-size:11px;line-height:15px;color:var(--sub)}
+.sb-n:hover .bd{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 12px 22px -10px rgba(16,24,40,.22),inset 0 1px 0 #fff}
+.sb-n:hover .ic,.sb-n.ok .ic,.sb-n.sel .ic{opacity:1}
+.sb-n.ok .bd{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.10),0 4px 12px rgba(16,24,40,.08),inset 0 1px 0 #fff}
+.sb-n.ok .nst{opacity:1;transform:none}
+.sb-n.ok .po{border-color:var(--blue)}
+.sb-n.hit .bd{animation:hit .5s var(--out)}
+@keyframes hit{40%{transform:scale(1.07)}}
+.sb-n.off .bd,.sb-n.off .lb{opacity:.42}
+.sb-n.off:hover .bd,.sb-n.off:hover .lb{opacity:1}
+.sb-n.sel .bd{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.18),0 12px 22px -10px rgba(16,24,40,.22)}
+.sb-zoom{position:absolute;left:16px;bottom:16px;display:flex;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #E4E7EC,0 6px 16px -10px rgba(16,24,40,.25);overflow:hidden}
+.sb-zoom button{width:34px;height:32px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--t2)}
+.sb-zoom button+button{border-left:1px solid #EEF1F4}
+.sb-zoom button:hover{background:#F6F8FA}
+.sb-zoom svg{width:15px;height:15px;fill:currentColor}
+.sb-hint{position:absolute;right:18px;bottom:20px;font-size:12px;font-weight:600;color:var(--mute);transition:opacity .4s var(--soft);pointer-events:none}
+.sb-hint.gone{opacity:0}
+
+/* inspector */
+.sb-pop{position:absolute;width:300px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #E4E7EC,0 2px 4px rgba(16,24,40,.05),0 24px 48px -20px rgba(16,24,40,.32);
+  opacity:0;transform:translateY(6px) scale(.98);pointer-events:none;transition:opacity .25s var(--soft),transform .4s var(--out);z-index:4;cursor:default}
+.sb-pop.on{opacity:1;transform:none;pointer-events:auto}
+.sp-h{display:flex;align-items:center;gap:11px;padding:14px 14px 12px 16px;border-bottom:1px solid #EEF1F4}
+.sp-h .ic{width:22px;height:22px;fill:var(--c);flex:none}
+.sp-h div{flex:1;min-width:0}
+.sp-h b{display:block;font-size:14px;font-weight:700;line-height:18px}
+.sp-h span{display:block;font-size:11.5px;color:var(--sub)}
+.sp-x{width:26px;height:26px;border:0;border-radius:7px;background:none;display:grid;place-items:center;cursor:pointer}
+.sp-x:hover{background:#F2F4F7}
+.sp-x svg{width:13px;height:13px;fill:var(--sub)}
+.sp-b{padding:12px 14px 14px;display:grid;gap:10px}
+.sp-f{display:grid;gap:4px;padding:10px 12px;border-radius:10px;background:#F7F9FB;box-shadow:inset 0 0 0 1px #EDF0F4}
+.sp-f code{font:500 12.5px/18px var(--code);color:var(--ink);white-space:normal}
+.sp-f code.w{color:var(--sub)}
+.sp-kv{display:grid}
+.sp-kv div{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px solid #F0F2F5;font-size:12.5px}
+.sp-kv div:last-child{border-bottom:0}
+.sp-kv span{color:var(--sub)}
+.sp-kv b{font-weight:600;text-align:right}
+.sp-kv .on{color:var(--blue)}.sp-kv .on span,.sp-kv .on b{color:var(--blue)}
+.sp-t{display:grid;border-radius:10px;box-shadow:inset 0 0 0 1px #EDF0F4;overflow:hidden}
+.sp-t div{display:flex;justify-content:space-between;padding:7px 12px;font-size:12.5px;border-top:1px solid #F0F2F5}
+.sp-t .th{border-top:0;background:#F7F9FB;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sp-t b{font-weight:600;font-variant-numeric:tabular-nums}
+.sp-t .on{background:rgba(37,99,235,.07);color:var(--blue)}
+.sp-t .off{color:var(--mute)}
+.sp-r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:2px 2px 0}
+.sp-r span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sp-r b{font-size:14px;font-weight:700;color:var(--blue);text-align:right}
+.sp-j{margin:0;padding:12px 14px;border-radius:10px;background:#0F1420;color:#C9D3E3;font:500 12px/19px var(--code);white-space:pre}
+
+/* data view */
+.sb-data,.sb-test{background:rgba(251,252,253,.96);overflow:auto}
+.sd{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;padding:22px 24px}
+.sd-c{display:grid;gap:14px;align-content:start}
+.sd-h{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.sd-h svg{width:15px;height:15px;fill:var(--sub)}
+.sd-t{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #E8EBF0,0 10px 24px -20px rgba(16,24,40,.3);padding:6px 16px 8px}
+.sd-n{padding:8px 0 4px;font-size:13.5px;font-weight:700}
+.sd-g{display:grid;grid-template-columns:1fr 150px;align-items:center}
+.sd-g>span{padding:6px 0;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.sd-g>em{font-style:normal;font-size:13px;color:var(--t2);padding:7px 0;border-top:1px solid #F0F2F5}
+.sd-i{position:relative;display:block;border-top:1px solid #F0F2F5;padding:4px 0}
+.sd-i input{width:100%;height:30px;padding:0 10px;border:1px solid #E4E7EC;border-radius:8px;background:#fff;font:600 13px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:transparent;caret-color:var(--ink);text-align:right;
+  -moz-appearance:textfield;transition:border-color .25s var(--soft),box-shadow .25s var(--soft)}
+.sd-i input::-webkit-inner-spin-button,.sd-i input::-webkit-outer-spin-button{-webkit-appearance:none}
+.sd-i i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:600;color:var(--ink);pointer-events:none}
+.sd-i input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14);color:var(--ink)}
+.sd-i input:focus+i{opacity:0}
+.sd-i input:hover{border-color:#CFD6E0}
+.sd-note{font-size:12.5px;line-height:19px;color:var(--sub);padding:2px 4px}
+
+/* test view */
+.st{padding:22px 24px;display:grid;gap:8px}
+.st-h,.st-r{display:grid;grid-template-columns:1fr 130px 130px 104px 34px;align-items:center;gap:12px}
+.st-h{padding:0 16px 4px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.st-r{padding:12px 12px 12px 16px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #E8EBF0;font-size:13px;transition:box-shadow .3s var(--soft)}
+.st-r:hover{box-shadow:0 0 0 1px #D5DCE6,0 10px 22px -16px rgba(16,24,40,.3)}
+.st-r>span:first-child b{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.st-r>span:first-child{color:var(--sub);font-size:12.5px}
+.st-r>span:nth-child(2),.st-r .rv{font-weight:600;font-variant-numeric:tabular-nums}
+.st-r .bd{display:inline-flex;align-items:center;justify-self:start;gap:5px;height:24px;padding:0 9px 0 7px;border-radius:12px;font-size:12px;font-weight:700;transition:opacity .3s var(--soft),transform .45s var(--out)}
+.st-r .bd svg{width:12px;height:12px;fill:currentColor}
+.st-r .bd.ok{background:rgba(30,158,76,.10);color:var(--green)}
+.st-r .bd.bad{background:rgba(217,45,32,.09);color:#D92D20}
+.st-r .rv{transition:opacity .3s var(--soft)}
+.st-r.wait .bd,.st-r.wait .rv{opacity:0;transform:scale(.85)}
+.st-o{width:30px;height:30px;border:0;border-radius:8px;background:#F2F4F7;display:grid;place-items:center;cursor:pointer;transition:background .25s var(--soft)}
+.st-o:hover{background:#E8EDF5}
+.st-o svg{width:14px;height:14px;fill:var(--t2)}
+.st-f{display:flex;align-items:center;gap:12px;padding:10px 16px 0;font-size:12.5px;color:var(--sub);min-height:30px}
+.st-f b{font-size:13px}.st-f b.ok{color:var(--green)}.st-f b.bad{color:#D92D20}
+
+/* dock: inputs + result */
+.sb-dock{display:grid;grid-template-columns:1fr 300px;gap:16px;padding:14px;background:rgba(255,255,255,.94);border-top:1px solid #EBEEF2;border-radius:0 0 24px 24px;position:relative;z-index:3}
+.sb-in{padding:2px 8px 0}
+.sb-h{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.sb-fs{display:none;flex-wrap:nowrap;gap:24px;align-items:flex-start}
+.sb-fs.on{display:flex}
+.sb-fs .fld{margin:0;width:190px;flex:none}
+.sb-fs .fld+.fld{margin:0}
+.sb-fs .fld .gsl{margin-top:6px}
+.sb-fs .fld label{font-size:13px}
+.sb-fs .fld output{font-size:12.5px;padding:2px 9px}
+.sb-seg .sb-lb{font-size:13px;line-height:20px;font-weight:600;color:var(--t2);margin-bottom:8px}
+.sb-opts{display:flex;flex-wrap:nowrap;gap:5px}
+.sb-seg{flex:none}
+.sb-opts button{height:32px;padding:0 11px;white-space:nowrap;border:0;border-radius:9px;background:#F2F4F7;font:600 12.5px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--sub);cursor:pointer;
+  box-shadow:inset 0 0 0 1px transparent;transition:background .3s var(--soft),color .3s var(--soft),box-shadow .3s var(--soft),transform .3s var(--out)}
+.sb-opts button:hover{color:var(--ink);background:#EBEEF3}
+.sb-opts button.on{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue),0 4px 10px -6px rgba(37,99,235,.5)}
+.sb-opts button:active{transform:scale(.97)}
+.sb-res{position:relative;overflow:hidden;border-radius:16px;padding:14px 22px;color:#fff;background:linear-gradient(135deg,#3B7BF6,#2563EB 55%,#1D4FD8);
+  box-shadow:0 18px 34px -18px rgba(37,99,235,.7),inset 0 1px 0 rgba(255,255,255,.25);display:flex;align-items:center}
+.sb-res>div{position:relative}
+.sb-res .rl{font-size:12px;font-weight:600;opacity:.85}
+.sb-res .am{margin-top:2px;font-size:34px;line-height:40px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;transition:opacity .3s var(--soft)}
+.sb-res .am small{font-size:15px;font-weight:600;letter-spacing:0;margin-left:6px;opacity:.85}
+.sb-res.alt .am{font-size:28px}
+.sb-res .ln{margin-top:4px;font-size:12.5px;line-height:18px;opacity:.85}
+.sb-res.busy .am{opacity:.55}
+.sb-res .sheen{position:absolute;inset:0;pointer-events:none;opacity:var(--go,0);transition:opacity .6s var(--soft);background:radial-gradient(240px 160px at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.sb-res .rim{position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.7),rgba(255,255,255,.12) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.18) 80%,rgba(255,255,255,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
 </style>
 </head>
 <body>
@@ -1176,6 +1358,277 @@ addEventListener('scroll',stick,{passive:true});
 navEl.addEventListener('pointermove',e=>{if(!mini)return;const r=navEl.getBoundingClientRect();
   gl.style.setProperty('--gx',((e.clientX-r.left)/scale).toFixed(1)+'px');gl.style.setProperty('--gy',((e.clientY-r.top)/scale).toFixed(1)+'px');gl.style.setProperty('--go',1)});
 navEl.addEventListener('pointerleave',()=>gl.style.setProperty('--go',0));
+
+/* ---------- live sandbox: a small working copy of the Quotix builder (Workflow / Data / Test) ---------- */
+{const IC={"lightning": "<path d=\"M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z\"/>", "list-checks": "<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM117.66,149.66l-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L80,164.69l26.34-26.35a8,8,0,0,1,11.32,11.32Zm0-64-32,32a8,8,0,0,1-11.32,0l-16-16A8,8,0,0,1,69.66,90.34L80,100.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM192,168H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Zm0-64H144a8,8,0,0,1,0-16h48a8,8,0,0,1,0,16Z\"/>", "calculator": "<path d=\"M200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24ZM88,200a12,12,0,1,1,12-12A12,12,0,0,1,88,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,88,160Zm40,40a12,12,0,1,1,12-12A12,12,0,0,1,128,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,160Zm40,40a12,12,0,1,1,12-12A12,12,0,0,1,168,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,168,160Zm16-56a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8Z\"/>", "intersect": "<path d=\"M174.63,81.37a80,80,0,1,0-93.26,93.26,80,80,0,1,0,93.26-93.26ZM32,96a64,64,0,0,1,126-16A80.08,80.08,0,0,0,80.05,158,64.11,64.11,0,0,1,32,96ZM160,224A64.11,64.11,0,0,1,98,176,80.08,80.08,0,0,0,176,98,64,64,0,0,1,160,224Z\"/>", "arrows-split": "<path d=\"M229.66,189.66l-32,32a8,8,0,0,1-11.32,0l-32-32A8,8,0,0,1,160,176h24V139.31l-56-56-56,56V176H96a8,8,0,0,1,5.66,13.66l-32,32a8,8,0,0,1-11.32,0l-32-32A8,8,0,0,1,32,176H56V136a8,8,0,0,1,2.34-5.66L120,68.69V24a8,8,0,0,1,16,0V68.69l61.66,61.65A8,8,0,0,1,200,136v40h24a8,8,0,0,1,5.66,13.66Z\"/>", "package": "<path d=\"M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.35,44L178.57,92.29l-80.35-44Zm0,88L47.65,76,81.56,57.43l80.35,44Zm88,55.85h0l-80,43.79V133.83l32-17.51V152a8,8,0,0,0,16,0V107.56l32-17.51v85.76Z\"/>", "flag-checkered": "<path d=\"M227.32,48.75A8,8,0,0,0,218.76,50c-28,24.22-51.72,12.48-79.21-1.13C111.07,34.76,78.78,18.79,42.76,50h0A8,8,0,0,0,40,56V224a8,8,0,0,0,16,0V179.77c26.79-21.16,49.87-9.75,76.45,3.41,16.4,8.11,34.06,16.85,53,16.85,13.93,0,28.54-4.75,43.82-18a8,8,0,0,0,2.76-6V56A8,8,0,0,0,227.32,48.75ZM56,160.44V109.88c16.85-11.28,32.64-11.59,48-7.34v51.74C88.87,150.47,72.87,150.71,56,160.44ZM104,50.87c9.25,2.83,18.61,7.45,28.45,12.32,11.26,5.57,23.11,11.43,35.55,14.56v51.74c15.35,4.25,31.14,3.94,48-7.35v50.11c-16.87,13.32-32.27,13.72-48,8.91V129.49c-21.62-6-42.38-21-64-26.95Z\"/>", "check": "<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z\"/>", "table": "<path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM40,160H80v32H40Zm176,32H96V160H216v32Z\"/>", "play": "<path d=\"M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z\"/>", "x": "<path d=\"M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM181.66,170.34a8,8,0,0,1-11.32,11.32L128,139.31,85.66,181.66a8,8,0,0,1-11.32-11.32L116.69,128,74.34,85.66A8,8,0,0,1,85.66,74.34L128,116.69l42.34-42.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>", "warning": "<path d=\"M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM120,104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,88a12,12,0,1,1,12-12A12,12,0,0,1,128,192Z\"/>", "r-plus": "<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>", "r-minus": "<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z\"/>", "r-corners-out": "<path d=\"M216,48V88a8,8,0,0,1-16,0V56H168a8,8,0,0,1,0-16h40A8,8,0,0,1,216,48ZM88,200H56V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H88a8,8,0,0,0,0-16Zm120-40a8,8,0,0,0-8,8v32H168a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,208,160ZM88,40H48a8,8,0,0,0-8,8V88a8,8,0,0,0,16,0V56H88a8,8,0,0,0,0-16Z\"/>", "r-database": "<path d=\"M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z\"/>", "r-flask": "<path d=\"M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z\"/>", "r-git-fork": "<path d=\"M224,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V95a32,32,0,1,0-16,0v17a24,24,0,0,0,24,24h40v25a32,32,0,1,0,16,0V136h40a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,224,64ZM48,64A16,16,0,1,1,64,80,16,16,0,0,1,48,64Zm96,128a16,16,0,1,1-16-16A16,16,0,0,1,144,192ZM192,80a16,16,0,1,1,16-16A16,16,0,0,1,192,80Z\"/>", "r-arrow-right": "<path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/>", "r-check": "<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>", "r-x": "<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>", "b-check": "<path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/>", "b-x": "<path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/>"};
+const ico=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 256 256" aria-hidden="true">${IC[k]}</svg>`;
+const C={start:'#E8620F',page:'#4B55D6',rule:'#8A3FD9',cond:'#0E8F84',branch:'#D02F7A',bundle:'#C08A0A',end:'#1E9E4C'};
+const KI={start:'lightning',page:'list-checks',rule:'calculator',cond:'intersect',branch:'arrows-split',bundle:'package',end:'flag-checkered'};
+const n2=v=>Math.round(v*100)/100;
+const num=v=>(+v).toLocaleString('en-US',{maximumFractionDigits:2});
+const usd=(v,c)=>{v=n2(v);const s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:c||v%1?2:0,maximumFractionDigits:2});return (v<0?'-$':'$')+s};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// inspector pieces
+const fx=(f,w)=>`<div class="sp-f"><code>${f}</code>${w?`<code class="w">${w}</code>`:''}</div>`;
+const kv=rows=>`<div class="sp-kv">${rows.map(([k,v,on])=>`<div${on?' class="on"':''}><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
+const tb=(t,key,f)=>`<div class="sp-t"><div class="th"><span>${t.cols[0]}</span><span>${t.cols[1]}</span></div>${t.rows.map(r=>`<div class="${r[0]===key?'on':''}"><span>${r[0]}</span><b>${f(r[1])}</b></div>`).join('')}</div>`;
+const res=(v,c)=>`<div class="sp-r"><span>Result</span><b>${v}</b></div>`;
+
+const T=[
+{name:'Cleaning quote',cents:true,
+ data:{tables:[{id:'rates',name:'Cleaning rates',cols:['Service','Rate per sq ft'],rows:[['Standard clean',.18],['Deep clean',.28],['Move-out clean',.34]],step:.01,f:v=>usd(v,1)}],
+   vars:[{id:'rush',name:'Rush multiplier',v:1.25,step:.05,f:v=>'× '+num(v)},{id:'min',name:'Minimum charge',v:150,step:10,f:v=>usd(v)}]},
+ inputs:[{id:'service',label:'Service',type:'seg',opts:['Standard clean','Deep clean','Move-out clean']},
+   {id:'area',label:'Area',type:'num',min:200,max:6000,step:100,f:v=>num(v)+' sq ft'},
+   {id:'rush',label:'Rush job',type:'seg',opts:['Yes','No']}],
+ v:{service:'Standard clean',area:2500,rush:'Yes'},
+ calc(v,D){const rate=D.t.rates[v.service],base=v.area*rate,rushed=v.rush==='Yes'?base*D.v.rush:base,price=Math.max(rushed,D.v.min);return {rate,base,rushed,price,value:price}},
+ nodes:[['s','start','Quote request','Start · Web form',0,0],['p','page','Job details','Page · 3 questions',150,0,3],['l','rule','Rate lookup','Rule · Data table',290,0],
+   ['b','rule','Base price','Rule · Formula',420,0],['c','cond','Rush job?','Condition',550,0,['Yes','No']],['r','rule','Rush fee','Rule · Formula',680,-100],
+   ['m','rule','Minimum charge','Rule · Guardrail',810,0],['e','end','Quote','End',940,0]],
+ wires:[['s','p'],['p','l'],['l','b'],['b','c'],['c','r',0],['c','m',1],['r','m'],['m','e']],
+ path:(c,v)=>v.rush==='Yes'?['s','p','l','b',['c',0],'r','m','e']:['s','p','l','b',['c',1],'m','e'],
+ info:{
+  s:()=>kv([['Trigger','Web form'],['Also runs from','REST API, MCP']]),
+  p:(c,v)=>kv([['Service · choice',v.service],['Area · number',num(v.area)+' sq ft'],['Rush job · yes / no',v.rush]]),
+  l:(c,v,D,t)=>tb(t.data.tables[0],v.service,x=>usd(x,1))+res('rate = '+usd(c.rate,1)),
+  b:(c,v)=>fx('base = area × rate',`${num(v.area)} × ${usd(c.rate,1)}`)+res(usd(c.base,1)),
+  c:(c,v)=>fx('rush = "Yes"',`rush is "${v.rush}"`)+res(v.rush==='Yes'?'Yes path':'No path'),
+  r:(c,v,D)=>fx('price = base × rush multiplier',`${usd(c.base,1)} × ${num(D.v.rush)}`)+res(v.rush==='Yes'?usd(c.rushed,1):'Skipped'),
+  m:(c,v,D)=>fx('price = max(price, minimum)',`max(${usd(c.rushed,1)}, ${usd(D.v.min)})`)+res(usd(c.price,1)+(c.rushed<D.v.min?' · minimum applied':'')),
+  e:(c,v)=>`<pre class="sp-j">{\n  "service": "${v.service}",\n  "area": ${v.area},\n  "rush": ${v.rush==='Yes'},\n  "price": ${n2(c.price).toFixed(2)},\n  "currency": "USD"\n}</pre>`},
+ out:(c,v,D)=>({amount:usd(c.price,1),unit:'',line:`${usd(c.base,1)} base`+(v.rush==='Yes'?` · rush × ${num(D.v.rush)}`:'')+(c.rushed<D.v.min?' · minimum applied':'')}),
+ tests:[{v:{service:'Standard clean',area:2500,rush:'Yes'},exp:562.5},{v:{service:'Deep clean',area:1200,rush:'No'},exp:336},{v:{service:'Move-out clean',area:300,rush:'No'},exp:150}],
+ tdesc:v=>`${v.service}, ${num(v.area)} sq ft, ${v.rush==='Yes'?'rush':'no rush'}`},
+
+{name:'SaaS plan price',
+ data:{tables:[{id:'base',name:'Plan base price',cols:['Plan','Per month'],rows:[['Starter',29],['Growth',99],['Scale',299]],step:1,f:v=>usd(v)},
+     {id:'inc',name:'Seats included',cols:['Plan','Seats'],rows:[['Starter',3],['Growth',10],['Scale',25]],step:1,f:v=>num(v)},
+     {id:'seat',name:'Extra seat price',cols:['Plan','Per seat'],rows:[['Starter',8],['Growth',12],['Scale',10]],step:1,f:v=>usd(v)}],
+   vars:[{id:'disc',name:'Annual discount',v:20,step:5,f:v=>num(v)+'%'},{id:'lim',name:'Self-serve seat limit',v:75,step:5,f:v=>num(v)+' seats'}]},
+ inputs:[{id:'plan',label:'Plan',type:'seg',opts:['Starter','Growth','Scale']},
+   {id:'seats',label:'Seats',type:'num',min:1,max:120,step:1,f:v=>num(v)+' seats'},
+   {id:'bill',label:'Billing',type:'seg',opts:['Monthly','Annual']}],
+ v:{plan:'Growth',seats:18,bill:'Annual'},
+ calc(v,D){const base=D.t.base[v.plan],inc=D.t.inc[v.plan],seat=D.t.seat[v.plan],extra=Math.max(0,v.seats-inc)*seat,sub=base+extra,
+   mo=v.bill==='Annual'?sub*(1-D.v.disc/100):sub,over=v.seats>D.v.lim;return {base,inc,seat,extra,sub,mo,over,value:over?'Talk to sales':n2(mo)}},
+ nodes:[['s','start','Pricing page','Start · Website',0,0],['p','page','Plan and seats','Page · 3 questions',150,0,3],['l','rule','Plan lookup','Rule · Data table',290,0],
+   ['x','rule','Subtotal','Rule · Formula',420,0],['br','branch','Billing','Branch',550,0,['Monthly','Annual']],['a','rule','Annual discount','Rule · Formula',680,90],
+   ['c','cond','Over seat limit?','Condition',810,0,['Yes','No']],['e1','end','Talk to sales','End',940,-90],['e2','end','Price','End',940,60]],
+ wires:[['s','p'],['p','l'],['l','x'],['x','br'],['br','c',0],['br','a',1],['a','c'],['c','e1',0],['c','e2',1]],
+ path:(c,v)=>['s','p','l','x',...(v.bill==='Annual'?[['br',1],'a']:[['br',0]]),...(c.over?[['c',0],'e1']:[['c',1],'e2'])],
+ info:{
+  s:()=>kv([['Trigger','Pricing page'],['Also runs from','REST API, MCP']]),
+  p:(c,v)=>kv([['Plan · choice',v.plan],['Seats · number',num(v.seats)],['Billing · choice',v.bill]]),
+  l:(c,v,D,t)=>tb(t.data.tables[0],v.plan,x=>usd(x))+kv([['Seats included',num(c.inc)],['Extra seat',usd(c.seat)]]),
+  x:(c,v)=>fx('subtotal = base + max(0, seats − included) × seat price',`${usd(c.base)} + max(0, ${v.seats} − ${c.inc}) × ${usd(c.seat)}`)+res(usd(c.sub)),
+  br:(c,v)=>kv([['Monthly','pay the subtotal',v.bill==='Monthly'],['Annual','apply the annual discount',v.bill==='Annual']]),
+  a:(c,v,D)=>fx('monthly = subtotal × (1 − discount)',`${usd(c.sub)} × (1 − ${num(D.v.disc)}%)`)+res(v.bill==='Annual'?usd(c.mo)+' / month':'Skipped'),
+  c:(c,v,D)=>fx('seats > seat limit',`${v.seats} > ${D.v.lim}`)+res(c.over?'Yes · hand to sales':'No · show the price'),
+  e1:(c)=>`<pre class="sp-j">{\n  "status": "sales_review",\n  "reason": "over seat limit"\n}</pre>`,
+  e2:(c,v)=>`<pre class="sp-j">{\n  "plan": "${v.plan}",\n  "seats": ${v.seats},\n  "billing": "${v.bill.toLowerCase()}",\n  "per_month": ${n2(c.mo)},\n  "per_year": ${n2(c.mo*12)}\n}</pre>`},
+ out:(c,v)=>c.over?{amount:'Talk to sales',unit:'',line:`${v.seats} seats is over the self-serve limit`}:{amount:usd(c.mo),unit:'/ month',line:(v.bill==='Annual'?`${usd(c.mo*12)} billed yearly`:'billed monthly')+` · ${v.plan}, ${v.seats} seats`},
+ tests:[{v:{plan:'Growth',seats:18,bill:'Annual'},exp:156},{v:{plan:'Starter',seats:2,bill:'Monthly'},exp:29},{v:{plan:'Scale',seats:90,bill:'Monthly'},exp:'Talk to sales'}],
+ tdesc:v=>`${v.plan}, ${v.seats} seats, ${v.bill.toLowerCase()}`},
+
+{name:'Website project quote',
+ data:{tables:[{id:'svc',name:'Service prices',cols:['Service','Price'],rows:[['Website design',2400],['Branding',1200],['SEO setup',900],['Copywriting',600]],step:50,f:v=>usd(v)}],
+   vars:[{id:'inc',name:'Pages included',v:5,step:1,f:v=>num(v)},{id:'page',name:'Extra page price',v:120,step:10,f:v=>usd(v)},{id:'rush',name:'Rush fee',v:20,step:5,f:v=>num(v)+'%'},
+     {id:'thr',name:'Volume discount from',v:5000,step:500,f:v=>usd(v)},{id:'vd',name:'Volume discount',v:10,step:1,f:v=>num(v)+'%'}]},
+ inputs:[{id:'svc',label:'Services',type:'multi',opts:['Website design','Branding','SEO setup','Copywriting']},
+   {id:'pages',label:'Pages',type:'num',min:1,max:40,step:1,f:v=>num(v)+' pages'},
+   {id:'turn',label:'Turnaround',type:'seg',opts:['Standard','Rush']}],
+ v:{svc:['Website design','SEO setup'],pages:12,turn:'Standard'},
+ calc(v,D){const items=v.svc.reduce((a,k)=>a+D.t.svc[k],0),xp=Math.max(0,v.pages-D.v.inc)*D.v.page,sub=items+xp,rushed=v.turn==='Rush'?sub*(1+D.v.rush/100):sub,
+   big=rushed>=D.v.thr,disc=big?rushed*D.v.vd/100:0,total=rushed-disc;return {items,xp,sub,rushed,big,disc,total,value:n2(total)}},
+ nodes:[['s','start','Project brief','Start · Web form',0,0],['p','page','Project scope','Page · 3 questions',150,0,3],['bd','bundle','Services','Bundle · items',290,0],
+   ['x','rule','Subtotal','Rule · Formula',420,0],['c1','cond','Rush?','Condition',550,0,['Yes','No']],['rf','rule','Rush fee','Rule · Formula',680,-100],
+   ['c2','cond','Over threshold?','Condition',810,0,['Yes','No']],['dc','rule','Volume discount','Rule · Formula',940,-100],['e','end','Project quote','End',1070,0]],
+ wires:[['s','p'],['p','bd'],['bd','x'],['x','c1'],['c1','rf',0],['c1','c2',1],['rf','c2'],['c2','dc',0],['c2','e',1],['dc','e']],
+ path:(c,v)=>['s','p','bd','x',...(v.turn==='Rush'?[['c1',0],'rf']:[['c1',1]]),...(c.big?[['c2',0],'dc']:[['c2',1]]),'e'],
+ info:{
+  s:()=>kv([['Trigger','Web form'],['Also runs from','REST API, MCP']]),
+  p:(c,v)=>kv([['Services · multi choice',v.svc.length?v.svc.join(', '):'none'],['Pages · number',num(v.pages)],['Turnaround · choice',v.turn]]),
+  bd:(c,v,D,t)=>`<div class="sp-t"><div class="th"><span>Item</span><span>Price</span></div>${t.data.tables[0].rows.map(r=>`<div class="${v.svc.includes(r[0])?'on':'off'}"><span>${r[0]}</span><b>${usd(r[1])}</b></div>`).join('')}</div>`+res(usd(c.items)),
+  x:(c,v,D)=>fx('subtotal = items + max(0, pages − included) × page price',`${usd(c.items)} + max(0, ${v.pages} − ${D.v.inc}) × ${usd(D.v.page)}`)+res(usd(c.sub)),
+  c1:(c,v)=>fx('turnaround = "Rush"',`turnaround is "${v.turn}"`)+res(v.turn==='Rush'?'Yes path':'No path'),
+  rf:(c,v,D)=>fx('price = subtotal × (1 + rush fee)',`${usd(c.sub)} × (1 + ${num(D.v.rush)}%)`)+res(v.turn==='Rush'?usd(c.rushed):'Skipped'),
+  c2:(c,v,D)=>fx('price ≥ threshold',`${usd(c.rushed)} ≥ ${usd(D.v.thr)}`)+res(c.big?'Yes · discount':'No'),
+  dc:(c,v,D)=>fx('price = price × (1 − discount)',`${usd(c.rushed)} × (1 − ${num(D.v.vd)}%)`)+res(c.big?usd(c.total):'Skipped'),
+  e:(c,v)=>`<pre class="sp-j">{\n  "services": ${v.svc.length},\n  "pages": ${v.pages},\n  "turnaround": "${v.turn.toLowerCase()}",\n  "total": ${n2(c.total)}\n}</pre>`},
+ out:(c,v,D)=>({amount:usd(c.total),unit:'',line:`${v.svc.length} service${v.svc.length===1?'':'s'} · ${v.pages} pages`+(v.turn==='Rush'?` · rush +${num(D.v.rush)}%`:'')+(c.big?` · ${num(D.v.vd)}% off`:'')}),
+ tests:[{v:{svc:['Website design','SEO setup'],pages:12,turn:'Standard'},exp:4140},{v:{svc:['Website design','Branding','SEO setup','Copywriting'],pages:20,turn:'Rush'},exp:7452},{v:{svc:['Copywriting'],pages:3,turn:'Standard'},exp:600}],
+ tdesc:v=>`${v.svc.length} service${v.svc.length===1?'':'s'}, ${v.pages} pages, ${v.turn.toLowerCase()}`},
+
+{name:'Sales commission',
+ data:{tables:[{id:'rate',name:'Commission rates',cols:['Rep level','Rate'],rows:[['Junior',6],['Senior',8],['Lead',10]],step:.5,f:v=>num(v)+'%'}],
+   vars:[{id:'ren',name:'Renewal share',v:50,step:5,f:v=>num(v)+'%'},{id:'acc',name:'Accelerator',v:1.5,step:.1,f:v=>'× '+num(v)},{id:'q',name:'Accelerator from quota',v:100,step:5,f:v=>num(v)+'%'},{id:'cap',name:'Commission cap',v:25000,step:1000,f:v=>usd(v)}]},
+ inputs:[{id:'deal',label:'Deal value',type:'num',min:1000,max:250000,step:1000,f:v=>usd(v)},
+   {id:'lvl',label:'Rep level',type:'seg',opts:['Junior','Senior','Lead']},
+   {id:'kind',label:'Deal type',type:'seg',opts:['New','Renewal']},
+   {id:'att',label:'Quota reached',type:'num',min:0,max:200,step:5,f:v=>num(v)+'%'}],
+ v:{deal:48000,lvl:'Senior',kind:'New',att:110},
+ calc(v,D){const rate=D.t.rate[v.lvl],base=v.deal*rate/100*(v.kind==='Renewal'?D.v.ren/100:1),hit=v.att>=D.v.q,acc=hit?base*D.v.acc:base,pay=Math.min(acc,D.v.cap);
+   return {rate,base,hit,acc,pay,capped:acc>D.v.cap,value:n2(pay)}},
+ nodes:[['s','start','Deal closed','Start · CRM',0,0],['p','page','Deal details','Page · 4 questions',150,0,4],['l','rule','Rate lookup','Rule · Data table',290,0],
+   ['br','branch','Deal type','Branch',420,0,['New','Renewal']],['n','rule','New business','Rule · Formula',550,-90],['rn','rule','Renewal','Rule · Formula',550,90],
+   ['c','cond','Quota reached?','Condition',680,0,['Yes','No']],['ac','rule','Accelerator','Rule · Formula',810,-100],['cp','rule','Commission cap','Rule · Guardrail',940,0],['e','end','Payout','End',1070,0]],
+ wires:[['s','p'],['p','l'],['l','br'],['br','n',0],['br','rn',1],['n','c'],['rn','c'],['c','ac',0],['c','cp',1],['ac','cp'],['cp','e']],
+ path:(c,v)=>['s','p','l',...(v.kind==='New'?[['br',0],'n']:[['br',1],'rn']),...(c.hit?[['c',0],'ac']:[['c',1]]),'cp','e'],
+ info:{
+  s:()=>kv([['Trigger','Deal marked won in the CRM'],['Also runs from','REST API, MCP']]),
+  p:(c,v)=>kv([['Deal value · number',usd(v.deal)],['Rep level · choice',v.lvl],['Deal type · choice',v.kind],['Quota reached · percent',num(v.att)+'%']]),
+  l:(c,v,D,t)=>tb(t.data.tables[0],v.lvl,x=>num(x)+'%')+res('rate = '+num(c.rate)+'%'),
+  br:(c,v)=>kv([['New','full rate',v.kind==='New'],['Renewal','renewal share of the rate',v.kind==='Renewal']]),
+  n:(c,v)=>fx('commission = deal value × rate',`${usd(v.deal)} × ${num(c.rate)}%`)+res(v.kind==='New'?usd(c.base):'Skipped'),
+  rn:(c,v,D)=>fx('commission = deal value × rate × renewal share',`${usd(v.deal)} × ${num(c.rate)}% × ${num(D.v.ren)}%`)+res(v.kind==='Renewal'?usd(c.base):'Skipped'),
+  c:(c,v,D)=>fx('quota reached ≥ accelerator threshold',`${num(v.att)}% ≥ ${num(D.v.q)}%`)+res(c.hit?'Yes path':'No path'),
+  ac:(c,v,D)=>fx('commission = commission × accelerator',`${usd(c.base)} × ${num(D.v.acc)}`)+res(c.hit?usd(c.acc):'Skipped'),
+  cp:(c,v,D)=>fx('payout = min(commission, cap)',`min(${usd(c.acc)}, ${usd(D.v.cap)})`)+res(usd(c.pay)+(c.capped?' · capped':'')),
+  e:(c,v)=>`<pre class="sp-j">{\n  "rep_level": "${v.lvl.toLowerCase()}",\n  "deal_value": ${v.deal},\n  "payout": ${n2(c.pay)}\n}</pre>`},
+ out:(c,v,D)=>({amount:usd(c.pay),unit:'',line:`${num(c.rate)}% ${v.lvl.toLowerCase()} rate`+(v.kind==='Renewal'?` · renewal ${num(D.v.ren)}%`:'')+(c.hit?` · accelerator × ${num(D.v.acc)}`:'')+(c.capped?' · capped':'')}),
+ tests:[{v:{deal:48000,lvl:'Senior',kind:'New',att:110},exp:5760},{v:{deal:120000,lvl:'Lead',kind:'Renewal',att:90},exp:6000},{v:{deal:250000,lvl:'Lead',kind:'New',att:150},exp:25000}],
+ tdesc:v=>`${usd(v.deal)} ${v.kind.toLowerCase()} deal, ${v.lvl.toLowerCase()} rep, ${num(v.att)}% of quota`}
+];
+
+const host=document.getElementById('canvas');
+host.innerHTML=`<div class="sbx" id="sbx">
+ <div class="sb-top"><div class="sb-name"><b id="sbName"></b><span class="sb-draft"><i></i>Draft</span></div>
+  <div class="sb-steps" id="sbSteps" role="tablist"><i class="tp"></i><button role="tab" aria-selected="true" data-v="flow">Workflow</button><button role="tab" aria-selected="false" data-v="data">Data</button><button role="tab" aria-selected="false" data-v="test">Test</button></div>
+  <button class="sb-run" id="sbRun">${ico('play')}<span>Run</span></button></div>
+ <div class="sb-body">
+  <div class="sb-view sb-flow on" id="sbFlow"><div class="sb-world" id="sbWorld"><svg class="sb-wires" id="sbWires"></svg><div id="sbNodes"></div></div>
+   <div class="sb-zoom"><button data-z="fit" aria-label="Fit to view">${ico('r-corners-out')}</button><button data-z="in" aria-label="Zoom in">${ico('r-plus')}</button><button data-z="out" aria-label="Zoom out">${ico('r-minus')}</button></div>
+   <div class="sb-hint" id="sbHint">Click any step to inspect it</div>
+   <div class="sb-pop" id="sbPop"></div></div>
+  <div class="sb-view sb-data" id="sbData"></div>
+  <div class="sb-view sb-test" id="sbTest"></div>
+ </div>
+ <div class="sb-dock"><div class="sb-in"><div class="sb-h">Inputs</div><div id="sbIns"></div></div>
+  <div class="sb-res" id="sbRes"><i class="sheen"></i><i class="rim"></i><div><div class="rl" id="sbRl">Result</div><div class="am" id="sbAm"></div><div class="ln" id="sbLn"></div></div></div></div>
+</div>`;
+const $=id=>document.getElementById(id);
+const world=$('sbWorld'),wires=$('sbWires'),nodesEl=$('sbNodes'),flow=$('sbFlow'),pop=$('sbPop');
+let ti=0,view='flow',D=null,V=null,calc=null,cam={x:0,y:0,s:1},geo={},runId=0,popFor=null;
+
+// data per template: editable copies
+const DATA=T.map(t=>({tables:t.data.tables.map(x=>({...x,rows:x.rows.map(r=>[...r])})),vars:t.data.vars.map(x=>({...x}))}));
+const VALS=T.map(t=>JSON.parse(JSON.stringify(t.v)));
+const mkD=i=>{const d=DATA[i],o={t:{},v:{}};d.tables.forEach(x=>o.t[x.id]=Object.fromEntries(x.rows));d.vars.forEach(x=>o.v[x.id]=x.v);return o};
+
+// inputs: every template's fields are made once (the glass sliders bind on load)
+$('sbIns').innerHTML=T.map((t,i)=>`<div class="sb-fs" data-t="${i}">${t.inputs.map(f=>{
+  if(f.type==='num')return `<div class="fld sb-num" data-f="${f.id}"><div class="fh"><label for="sb${i}${f.id}">${f.label}</label><output data-f="x"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="sb${i}${f.id}" type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${t.v[f.id]}"></div></div>`;
+  return `<div class="sb-seg" data-f="${f.id}" data-m="${f.type==='multi'?1:0}"><div class="sb-lb">${f.label}</div><div class="sb-opts">${f.opts.map(o=>`<button type="button" data-o="${esc(o)}">${o}</button>`).join('')}</div></div>`}).join('')}</div>`).join('');
+const fsOf=i=>$('sbIns').querySelector(`.sb-fs[data-t="${i}"]`);
+function syncInputs(){const fs=fsOf(ti),t=T[ti];
+  t.inputs.forEach(f=>{const el=fs.querySelector(`[data-f="${f.id}"]`);
+    if(f.type==='num'){const r=el.querySelector('.rng');r.value=V[f.id];el.querySelector('output').textContent=f.f(+r.value);el.querySelector('.gsl').style.setProperty('--pp',((r.value-r.min)/(r.max-r.min)).toFixed(4))}
+    else el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',f.type==='multi'?V[f.id].includes(b.dataset.o):V[f.id]===b.dataset.o))})}
+$('sbIns').querySelectorAll('.sb-fs').forEach(fs=>{const i=+fs.dataset.t,t=T[i];
+  t.inputs.forEach(f=>{const el=fs.querySelector(`[data-f="${f.id}"]`);
+    if(f.type==='num')el.querySelector('.rng').addEventListener('input',e=>{VALS[i][f.id]=+e.target.value;el.querySelector('output').textContent=f.f(+e.target.value);changed()});
+    else el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const o=b.dataset.o;
+      if(f.type==='multi'){const a=VALS[i][f.id];VALS[i][f.id]=a.includes(o)?a.filter(x=>x!==o):f.opts.filter(x=>a.includes(x)||x===o)}else VALS[i][f.id]=o;syncInputs();changed()}))})});
+
+// nodes
+const SH={start:[58,58],end:[58,58],rule:[58,58],bundle:[58,58],page:[124,54],cond:[58,72],branch:[58,72]};
+function outs(n){const k=n[1],o=n[6];if(k==='cond'||k==='branch')return o.map((_,j)=>(j-(o.length-1)/2)*28);return k==='end'?[]:[0]}
+function build(){const t=T[ti];geo={};
+  nodesEl.innerHTML=t.nodes.map((n,k)=>{const [id,kind,title,sub,x,y,extra]=n,[w,h]=SH[kind],os=outs(n);geo[id]={x,y,w,h,os};
+    return `<div class="sb-n k-${kind}" data-id="${id}" style="left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;--c:${C[kind]};--i:${k}">
+      ${kind!=='start'?'<i class="pin"></i>':'<svg class="bolt" viewBox="0 0 256 256">'+IC.lightning+'</svg>'}
+      <div class="bd">${ico(KI[kind],'ic')}${kind==='page'?`<span class="cnt">${extra}</span><span class="qs">questions</span>`:''}${ico('b-check','nst')}</div>
+      ${os.map((dy,j)=>`<i class="po" style="top:${h/2+dy-5}px"></i>${Array.isArray(extra)?`<span class="ol" style="top:${h/2+dy-14}px">${extra[j]}</span>`:''}`).join('')}
+      <div class="lb"><b>${title}</b><span>${sub}</span></div></div>`}).join('');
+  wires.innerHTML=t.wires.map(([a,b,o])=>{const A=geo[a],B=geo[b],x1=A.x+A.w/2+5,y1=A.y+(o!=null?A.os[o]:0),x2=B.x-B.w/2-3,y2=B.y,dx=Math.max(28,(x2-x1)*.5);
+    const multi=A.os.length>1,d=`M${x1} ${y1}C${x1+dx} ${y1} ${x2-dx} ${y2} ${x2} ${y2}`,key=a+(o!=null?':'+o:'')+'>'+b;
+    return `<path class="w${multi?' ds':''}" data-k="${key}" d="${d}"/><path class="wl" data-k="${key}" d="${d}"/>`}).join('');
+  wires.querySelectorAll('.wl').forEach(p=>{const L=p.getTotalLength();p.style.setProperty('--L',L);p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+  nodesEl.querySelectorAll('.sb-n').forEach(n=>n.addEventListener('click',e=>{e.stopPropagation();inspect(n.dataset.id)}));
+  $('sbName').textContent=t.name}
+function bbox(){let a=1e9,b=1e9,c=-1e9,d=-1e9;Object.values(geo).forEach(g=>{a=Math.min(a,g.x-g.w/2-40);c=Math.max(c,g.x+g.w/2+50);b=Math.min(b,g.y-g.h/2-10);d=Math.max(d,g.y+g.h/2+48)});return {a,b,c,d}}
+function fitCam(){const {a,b,c,d}=bbox(),W=flow.clientWidth,H=flow.clientHeight,s=Math.min(1.08,(W-60)/(c-a),(H-70)/(d-b));cam={s,x:(W-(c-a)*s)/2-a*s,y:(H-(d-b)*s)/2-b*s+6}}
+const applyCam=(inst)=>{world.style.transition=inst?'none':'';world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;if(popFor)placePop()};
+flow.querySelectorAll('.sb-zoom button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const z=b.dataset.z;
+  if(z==='fit')fitCam();else{const k=z==='in'?1.2:1/1.2,ns=Math.min(1.8,Math.max(.45,cam.s*k)),cx=flow.clientWidth/2,cy=flow.clientHeight/2;cam.x=cx-(cx-cam.x)*ns/cam.s;cam.y=cy-(cy-cam.y)*ns/cam.s;cam.s=ns}applyCam()}));
+// drag the canvas to look around
+{let dr=null;flow.addEventListener('pointerdown',e=>{if(e.target.closest('.sb-n,.sb-zoom,.sb-pop'))return;dr={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,k:flow.getBoundingClientRect().width/flow.offsetWidth,moved:0};flow.setPointerCapture(e.pointerId);flow.classList.add('grab')});
+  flow.addEventListener('pointermove',e=>{if(!dr)return;const dx=(e.clientX-dr.x)/dr.k,dy=(e.clientY-dr.y)/dr.k;dr.moved=Math.max(dr.moved,Math.abs(dx)+Math.abs(dy));cam.x=dr.cx+dx;cam.y=dr.cy+dy;applyCam(true)});
+  const up=()=>{if(!dr)return;if(dr.moved<4)closePop();dr=null;flow.classList.remove('grab')};flow.addEventListener('pointerup',up);flow.addEventListener('pointercancel',up)}
+
+// inspector
+function inspect(id){const t=T[ti],n=t.nodes.find(x=>x[0]===id),f=t.info[id];popFor=id;
+  nodesEl.querySelectorAll('.sb-n').forEach(x=>x.classList.toggle('sel',x.dataset.id===id));
+  pop.innerHTML=`<div class="sp-h" style="--c:${C[n[1]]}">${ico(KI[n[1]],'ic')}<div><b>${n[2]}</b><span>${n[3]}</span></div><button class="sp-x" aria-label="Close">${ico('r-x')}</button></div><div class="sp-b">${f?f(calc,V,D,t):''}</div>`;
+  pop.querySelector('.sp-x').addEventListener('click',e=>{e.stopPropagation();closePop()});
+  placePop();pop.classList.add('on');$('sbHint').classList.add('gone')}
+function placePop(){const g=geo[popFor];if(!g)return;const W=flow.clientWidth,H=flow.clientHeight,pw=300,ph=pop.offsetHeight||200;
+  let x=cam.x+(g.x+g.w/2)*cam.s+18,y=cam.y+g.y*cam.s-ph/2;if(x+pw>W-12)x=cam.x+(g.x-g.w/2)*cam.s-pw-18;x=Math.max(12,Math.min(W-pw-12,x));y=Math.max(12,Math.min(H-ph-12,y));
+  pop.style.left=x+'px';pop.style.top=y+'px'}
+function closePop(){popFor=null;pop.classList.remove('on');nodesEl.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))}
+const refreshPop=()=>{if(popFor){const f=T[ti].info[popFor];pop.querySelector('.sp-b').innerHTML=f?f(calc,V,D,T[ti]):'';placePop()}};
+
+// run: the path lights up step by step, then the result counts to its value
+function compute(){D=mkD(ti);V=VALS[ti];calc=T[ti].calc(V,D)}
+let shown=null;
+function showResult(inst){const o=T[ti].out(calc,V,D),am=$('sbAm');$('sbLn').textContent=o.line;$('sbRl').textContent=calc.over?'Result':'Result';
+  const target=typeof calc.value==='number'?calc.value:null;cancelAnimationFrame(am._r);
+  if(target==null||inst||REDUCED||shown==null||typeof shown!=='number'){am.innerHTML=o.amount+(o.unit?`<small>${o.unit}</small>`:'');shown=target??o.amount}
+  else{const from=shown,t0=performance.now(),c=T[ti].cents;shown=target;const st=t=>{const k=Math.min(1,(t-t0)/520),e=1-Math.pow(1-k,3);am.innerHTML=usd(from+(target-from)*e,c)+(o.unit?`<small>${o.unit}</small>`:'');if(k<1)am._r=requestAnimationFrame(st)};am._r=requestAnimationFrame(st)}
+  $('sbRes').classList.toggle('alt',typeof calc.value!=='number')}
+function run(fast){compute();refreshPop();const id=++runId,p=T[ti].path(calc,V),ids=p.map(x=>Array.isArray(x)?x[0]:x),keys=[];
+  for(let k=0;k<p.length-1;k++){const a=p[k],b=p[k+1];keys.push((Array.isArray(a)?a[0]+':'+a[1]:a)+'>'+(Array.isArray(b)?b[0]:b))}
+  const ns=[...nodesEl.querySelectorAll('.sb-n')];ns.forEach(n=>{n.classList.remove('ok','hit');n.classList.toggle('off',!ids.includes(n.dataset.id))});
+  wires.querySelectorAll('.w').forEach(w=>w.classList.toggle('off',!keys.includes(w.dataset.k)));
+  wires.querySelectorAll('.wl').forEach(w=>{w.style.transition='none';w.style.strokeDashoffset=w.style.getPropertyValue('--L')});wires.getBoundingClientRect();
+  const step=REDUCED?0:fast?70:260;$('sbRes').classList.add('busy');
+  ids.forEach((nid,k)=>setTimeout(()=>{if(id!==runId)return;const n=nodesEl.querySelector(`[data-id="${nid}"]`);n.classList.add('ok','hit');setTimeout(()=>n.classList.remove('hit'),500);
+    if(k<keys.length){const w=wires.querySelector(`.wl[data-k="${keys[k]}"]`);if(w){w.style.transition=`stroke-dashoffset ${step*.95}ms linear`;w.style.strokeDashoffset=0}}
+    if(k===ids.length-1){$('sbRes').classList.remove('busy');showResult()}},k*step))}
+let chT=0;function changed(){compute();showResult(true);refreshPop();clearTimeout(chT);chT=setTimeout(()=>{if(view==='flow')run(true);if(view==='test')renderTest()},180)}
+
+// data view: tables and variables you can edit
+function renderData(){const d=DATA[ti];
+  $('sbData').innerHTML=`<div class="sd"><div class="sd-c"><div class="sd-h">${ico('table')}Lookup tables</div>${d.tables.map((tb,a)=>`<div class="sd-t"><div class="sd-n">${tb.name}</div><div class="sd-g"><span>${tb.cols[0]}</span><span>${tb.cols[1]}</span>${tb.rows.map((r,b)=>`<em>${r[0]}</em><label class="sd-i"><input type="number" step="${tb.step}" value="${r[1]}" data-a="${a}" data-b="${b}"><i>${tb.f(r[1])}</i></label>`).join('')}</div></div>`).join('')}</div>
+    <div class="sd-c"><div class="sd-h">${ico('r-database')}Variables</div><div class="sd-t"><div class="sd-g">${d.vars.map((x,a)=>`<em>${x.name}</em><label class="sd-i"><input type="number" step="${x.step}" value="${x.v}" data-v="${a}"><i>${x.f(x.v)}</i></label>`).join('')}</div></div>
+    <div class="sd-note">Change a value and the result below updates. Then open Test to see which scenarios still pass.</div></div></div>`;
+  $('sbData').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const v=parseFloat(inp.value);if(isNaN(v))return;
+    if(inp.dataset.v!=null){const x=d.vars[+inp.dataset.v];x.v=v;inp.nextElementSibling.textContent=x.f(v)}else{const tb=d.tables[+inp.dataset.a];tb.rows[+inp.dataset.b][1]=v;inp.nextElementSibling.textContent=tb.f(v)}
+    changed()}))}
+// test view: saved scenarios with expected results
+function renderTest(ran){const t=T[ti],Dd=mkD(ti);
+  $('sbTest').innerHTML=`<div class="st"><div class="st-h"><span>Scenario</span><span>Expected</span><span>Result</span><span></span></div>${t.tests.map((s,k)=>{const c=t.calc(s.v,Dd),r=c.value,ok=typeof s.exp==='number'?Math.abs(r-s.exp)<.005:r===s.exp,
+    fm=x=>typeof x==='number'?usd(x,t.cents):x;
+    return `<div class="st-r${ran?' wait':''}" data-k="${k}" style="--k:${k}"><span><b>Scenario ${k+1}</b>${t.tdesc(s.v)}</span><span>${fm(s.exp)}</span><span class="rv">${fm(r)}</span><span class="bd ${ok?'ok':'bad'}">${ico(ok?'b-check':'b-x')}${ok?'Passed':'Failed'}</span><button class="st-o" aria-label="Open in workflow">${ico('r-arrow-right')}</button></div>`}).join('')}
+    <div class="st-f" id="stF"></div></div>`;
+  const rows=[...$('sbTest').querySelectorAll('.st-r')],pass=$('sbTest').querySelectorAll('.bd.ok').length;
+  const foot=()=>{$('stF').innerHTML=`<b class="${pass===rows.length?'ok':'bad'}">${pass} of ${rows.length} passed</b><span>${pass===rows.length?'Ready to publish':'Fix the data or the rules before publishing'}</span>`};
+  if(ran){rows.forEach((r,k)=>setTimeout(()=>r.classList.remove('wait'),REDUCED?0:260+k*380));setTimeout(foot,REDUCED?0:260+rows.length*380)}else foot();
+  rows.forEach(r=>r.querySelector('.st-o').addEventListener('click',()=>{VALS[ti]=JSON.parse(JSON.stringify(t.tests[+r.dataset.k].v));compute();syncInputs();go('flow');setTimeout(()=>run(),350)}))}
+
+// views
+const steps=$('sbSteps'),sbs=[...steps.querySelectorAll('button')];
+function go(v,inst){view=v;sbs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));slidePill(steps.querySelector('.tp'),steps,sbs.find(b=>b.dataset.v===v),inst);
+  ['flow','data','test'].forEach(k=>$('sb'+k[0].toUpperCase()+k.slice(1)).classList.toggle('on',k===v));
+  $('sbRun').querySelector('span').textContent=v==='test'?'Run all tests':'Run';
+  if(v==='data')renderData();if(v==='test')renderTest();if(v!=='flow')closePop()}
+sbs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
+$('sbRun').addEventListener('click',()=>{if(view==='test')renderTest(true);else{if(view!=='flow')go('flow');run()}});
+
+function load(i,inst){ti=i;closePop();compute();
+  [...$('sbIns').querySelectorAll('.sb-fs')].forEach(fs=>fs.classList.toggle('on',+fs.dataset.t===i));syncInputs();
+  const swap=()=>{build();fitCam();applyCam(true);world.classList.remove('out');world.classList.add('in');void world.offsetWidth;world.classList.remove('in');shown=null;showResult(true);
+    if(view==='data')renderData();if(view==='test')renderTest();if(started)setTimeout(()=>run(),REDUCED?0:450)};
+  if(inst)swap();else{world.classList.add('out');setTimeout(swap,220)}}
+let started=false;
+[...document.querySelectorAll('#tsel button')].forEach((b,i)=>b.addEventListener('click',()=>{if(i!==ti)load(i)}));
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{load(0,true);go('flow',true);
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){started=true;o.disconnect();setTimeout(()=>run(),500)}},{threshold:.35}).observe(host)});
+addEventListener('resize',()=>{if(geo&&Object.keys(geo).length){fitCam();applyCam(true)}});
+// sheen on the result card
+{const r=$('sbRes'),sh=r.querySelector('.sheen');r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();sh.style.setProperty('--gx',((e.clientX-b.left)/b.width*100)+'%');sh.style.setProperty('--gy',((e.clientY-b.top)/b.height*100)+'%');sh.style.setProperty('--go',1)});r.addEventListener('pointerleave',()=>sh.style.setProperty('--go',0))}
+}
 
 
 function slidePill(p,host,el,inst){const W=host.clientWidth,L=el.offsetLeft,R=W-L-el.offsetWidth,prev=parseFloat(p.style.left);
