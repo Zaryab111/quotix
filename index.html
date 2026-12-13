@@ -446,10 +446,11 @@ h1 em{font-style:normal;color:var(--blue)}
 .cta1 .close{margin-top:0;margin-bottom:22px}
 
 /* ---------- 8 ROI ---------- */
-.roi{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
-.roi .card{display:flex;flex-direction:column;padding:34px 36px 36px}
+.roi{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:0;margin-top:64px}
+.roi .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start;padding:34px 36px 36px}
+.roi .card>*{align-self:start}
 .roi h3{font-size:23px;line-height:29px;font-weight:700;letter-spacing:-.022em;color:var(--ink);text-wrap:balance}
-.roi .card>p{margin-top:10px;font-size:15px;line-height:24px;color:var(--body);min-height:48px}
+.roi .ch>p{margin-top:10px;font-size:15px;line-height:24px;color:var(--body)}
 .fld{margin-top:26px}
 .fld+.fld{margin-top:22px}
 .fld .fh{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
@@ -575,6 +576,11 @@ h1 em{font-style:normal;color:var(--blue)}
 .res2>div{position:relative}
 .res2.bump .am{animation:bump .5s var(--out)}
 @keyframes bump{30%{transform:translateY(-2px)}}
+
+body{cursor:default}
+input:not([type=range]),textarea{cursor:text}
+[data-go],a,button,select,label[for]{cursor:pointer}
+.gsl{cursor:grab}.gsl.drag{cursor:grabbing}
 
 </style>
 </head>
@@ -779,16 +785,14 @@ h1 em{font-style:normal;color:var(--blue)}
     </div>
     <div class="roi">
       <div class="card sr calc" data-calc="1">
-        <h3>How much could inconsistent calculations cost?</h3>
-        <p>Estimate the potential impact of outdated rates, calculation errors, and business rules maintained in multiple places.</p>
+        <div class="ch"><h3>How much could inconsistent calculations cost?</h3><p>Estimate the potential impact of outdated rates, calculation errors, and business rules maintained in multiple places.</p></div>
         <div class="fld"><div class="fh"><label for="c1a">Number of calculations or quotes per month.</label><output data-f="n"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="c1a" type="range" min="0" max="10000" step="50" value="1000"></div></div>
         <div class="fld"><div class="fh"><label for="c1b">Estimated percentage of calculations requiring correction.</label><output data-f="pct"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="c1b" type="range" min="0" max="30" step="0.5" value="5"></div></div>
         <div class="fld"><div class="fh"><label for="c1c">Average cost of correcting an error.</label><output data-f="usd"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="c1c" type="range" min="0" max="500" step="5" value="50"></div></div>
         <div class="res2"><i class="sheen"></i><i class="rim"></i><div class="rl">Estimated monthly cost of calculation inconsistencies.</div><div class="am" data-out="1"></div></div>
       </div>
       <div class="card sr calc" data-calc="2" style="--d:120ms">
-        <h3>How much time are you spending maintaining business rules?</h3>
-        <p>Estimate the time your team spends updating spreadsheets, checking formulas, maintaining rules across applications, and repeating manual calculations.</p>
+        <div class="ch"><h3>How much time are you spending maintaining business rules?</h3><p>Estimate the time your team spends updating spreadsheets, checking formulas, maintaining rules across applications, and repeating manual calculations.</p></div>
         <div class="fld"><div class="fh"><label for="c2a">Hours spent maintaining business rules each week.</label><output data-f="h"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="c2a" type="range" min="0" max="80" step="1" value="10"></div></div>
         <div class="fld"><div class="fh"><label for="c2b">Number of people involved.</label><output data-f="n"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="c2b" type="range" min="1" max="50" step="1" value="3"></div></div>
         <div class="fld"><div class="fh"><label for="c2c">Average hourly cost.</label><output data-f="usd"></output></div><div class="gsl"><div class="trk2"><i class="fil"></i></div><i class="knob"></i><input class="rng" id="c2c" type="range" min="0" max="250" step="5" value="40"></div></div>
@@ -1180,8 +1184,7 @@ function slidePill(p,host,el,inst){const W=host.clientWidth,L=el.offsetLeft,R=W-
   p.style.transition=`left ${right?trail:lead},right ${right?lead:trail},box-shadow .4s var(--soft)`;p.style.left=L+'px';p.style.right=R+'px'}
 function slideV(p,T,B,inst){const prev=parseFloat(p.style.top);
   if(inst||isNaN(prev)){p.style.transition='none';p.style.top=T+'px';p.style.bottom=B+'px';p.offsetWidth;p.style.transition='';return}
-  const down=T>prev,lead='.5s var(--out)',trail='.72s cubic-bezier(.65,0,.25,1) .07s';
-  p.style.transition=`top ${down?trail:lead},bottom ${down?lead:trail},opacity .4s var(--soft)`;p.style.top=T+'px';p.style.bottom=B+'px'}
+  p.style.transition='top .6s var(--out),bottom .6s var(--out),opacity .4s var(--soft)';p.style.top=T+'px';p.style.bottom=B+'px'}
 
 /* ================= below the hero ================= */
 const more=document.getElementById('more');
