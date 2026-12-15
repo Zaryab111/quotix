@@ -779,135 +779,184 @@ input:not([type=range]),textarea{cursor:text}
 /* ================= pricing page ================= */
 body.pp-page .page>:not(.more){display:none!important}
 body.pp-page .more{top:0}
-.pp .pp-top{padding-top:170px;padding-bottom:0}
-.pp .sec h2{text-wrap:balance}
-/* launch offer: blue glass strip */
-.pp-offer{position:relative;overflow:hidden;margin-top:48px;display:grid;grid-template-columns:300px 1fr;align-items:center;gap:32px;padding:26px 30px;border-radius:22px;color:#fff;
-  background:linear-gradient(135deg,#3B7BF6,#2563EB 55%,#1D4FD8);box-shadow:0 30px 60px -34px rgba(37,99,235,.75),inset 0 1px 0 rgba(255,255,255,.25)}
-.pp-offer>*:not(i){position:relative}
-.po-k{display:inline-flex;height:24px;align-items:center;padding:0 10px;border-radius:12px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.po-h b{display:block;margin-top:10px;font-size:22px;line-height:28px;font-weight:750;letter-spacing:-.02em}
-.po-s{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.po-s>div{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:background .4s var(--soft),transform .5s var(--out)}
-.po-s>div:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
-.po-s b{display:block;font-size:14.5px;font-weight:700}
-.po-s span{display:block;margin-top:3px;font-size:13.5px;line-height:20px;opacity:.88}
-.pp-offer .sheen,.pc.pro .sheen{position:absolute;inset:0;pointer-events:none;opacity:var(--go,0);transition:opacity .6s var(--soft);background:radial-gradient(300px 200px at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.20),rgba(255,255,255,0) 70%)}
-.pp-offer .rim,.pc.pro .rim{position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.7),rgba(255,255,255,.12) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.18) 80%,rgba(255,255,255,.55));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.pp .sec{padding-top:128px}
+.pp .pp-top{padding-top:164px}
+.pp .sh h2{text-wrap:balance}
+.pp .pp-top .sh h2{font-size:64px;line-height:70px}
+.pp .sec:not(.pp-top) .sh h2{margin-top:0;font-size:40px;line-height:46px;letter-spacing:-.035em}
 
-/* plan cards: rows line up across all four */
-.pp .pp-plans{padding-top:44px}
-.pp-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:20px;row-gap:0}
-.pc{position:relative;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:28px 24px 26px;border-radius:22px;background:#fff;
-  box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -44px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
-.pc:hover{box-shadow:0 0 0 1px #D5DCE6,0 40px 70px -40px rgba(16,24,40,.38);transform:translateY(-3px)}
-.pc>*{position:relative;align-self:start}
-.pc-h{position:relative}
-.pc-h h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:19px;line-height:26px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
-.pc-h p{margin-top:4px;font-size:14px;line-height:21px;color:var(--sub);min-height:42px}
-.pc-h .tag{position:absolute;top:-39px;left:0}
-.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:11px;font-size:11px;font-weight:700;letter-spacing:.02em;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff}
-.tag{background:linear-gradient(160deg,#3B7BF6,#1D4FD8);box-shadow:0 6px 14px -6px rgba(37,99,235,.6),inset 0 1px 0 rgba(255,255,255,.3)}
-.tag.g{background:#fff;box-shadow:0 0 0 1px #E4E7EC,0 6px 14px -8px rgba(16,24,40,.25);color:var(--sub)}
-.pc.pro .tag{background:#fff;color:var(--blue);box-shadow:0 6px 14px -6px rgba(16,24,40,.3)}
-.pc-p{margin-top:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
-.pc-p .pr{font-size:44px;line-height:50px;font-weight:800;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;display:inline-block}
+/* shared: cards light up where the pointer is (a soft glow plus a lit rim) */
+.cardfx{position:relative;isolation:isolate}
+.cardfx>.sheen,.cardfx>.spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--go,0);transition:opacity .5s var(--soft);z-index:0}
+.cardfx>.sheen{background:radial-gradient(260px 200px at var(--gx,50%) var(--gy,0%),rgba(37,99,235,.07),rgba(37,99,235,0) 70%)}
+.cardfx>.spot{padding:1px;background:radial-gradient(180px 140px at var(--gx,50%) var(--gy,0%),rgba(37,99,235,.55),rgba(37,99,235,0) 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.cardfx>:not(.sheen):not(.spot){position:relative;z-index:1}
+
+/* ---------- launch offer: a light card, a price ladder with a pill that follows the pointer ---------- */
+.pp-offer{margin-top:44px;display:grid;grid-template-columns:250px 1fr;align-items:center;gap:28px;padding:20px 20px 20px 30px;border-radius:24px;background:#fff;
+  box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35)}
+.pp-offer::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px 180px at 0 0,rgba(37,99,235,.09),rgba(37,99,235,0) 70%)}
+.po-k{display:inline-flex;align-items:center;gap:9px;font:700 11.5px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.po-k i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.14);animation:pok 2.4s var(--soft) infinite}
+@keyframes pok{50%{box-shadow:0 0 0 8px rgba(37,99,235,0)}}
+.po-h b{display:block;margin-top:10px;font-size:22px;line-height:28px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.po-s{position:relative;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:18px;background:#F5F7FA;box-shadow:inset 0 0 0 1px #EDF0F4}
+.po-s .tp{position:absolute;top:6px;bottom:6px;border-radius:13px;background:#fff;
+  box-shadow:0 1px 2px rgba(16,24,40,.08),0 0 0 1px rgba(16,24,40,.04),0 12px 24px -14px rgba(16,24,40,.30)}
+.po-s li{position:relative;z-index:1;padding:14px 16px 15px 48px;cursor:default}
+.po-n{position:absolute;left:16px;top:15px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--mute);background:#fff;box-shadow:inset 0 0 0 1px #E4E7EC;transition:color .35s var(--soft),background .35s var(--soft),box-shadow .35s var(--soft)}
+.po-s li.on .po-n{color:#fff;background:var(--blue);box-shadow:0 4px 10px -4px rgba(37,99,235,.7)}
+.po-s b{display:block;font-size:13px;line-height:22px;font-weight:700;color:var(--sub)}
+.po-s p{margin-top:2px;font-size:13px;line-height:19px;color:var(--sub)}
+.po-s strong{display:inline-block;margin-right:2px;font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.03em;color:var(--ink);vertical-align:-3px;transition:color .35s var(--soft)}
+.po-s li.on strong{color:var(--blue)}
+.po-s p.po-l{margin-top:6px;font-size:15px;line-height:22px;font-weight:650;color:var(--ink)}
+
+/* ---------- plan cards: rows line up across all four; top half to choose, a panel below for what you get ---------- */
+.pp .pp-plans{padding-top:52px}
+.pp-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:16px}
+.pc{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;padding:26px 10px 10px;border-radius:24px;background:#fff;
+  box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -46px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
+.pc:hover{box-shadow:0 0 0 1px #DCE2EA,0 44px 70px -42px rgba(16,24,40,.42);transform:translateY(-4px)}
+.pc>.pc-h,.pc>.pc-p,.pc>.pc-c,.pc>.pc-a{margin-left:14px;margin-right:14px}
+.pc-h{align-self:start}
+.pc-h h3{font-size:19px;line-height:26px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.pc-h p{margin-top:4px;font-size:14px;line-height:20px;color:var(--sub)}
+.pc-p{align-self:start;margin-top:16px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pc-p .pr{display:inline-block;font-size:46px;line-height:50px;font-weight:800;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
 .pc-p .pr.bump{animation:prb .55s var(--out)}
 @keyframes prb{35%{transform:translateY(-3px)}}
 .pc-p>span{font-size:15px;font-weight:600;color:var(--sub)}
-.pc-p .from{font-size:14px;font-weight:600;color:var(--sub);margin-right:2px;transition:opacity .3s var(--soft)}
+.pc-p .from{font-size:14px;font-weight:600;color:var(--sub);margin-right:1px}
 .pc-p .from.gone{display:none}
+.pc-c{align-self:end;margin-top:22px;display:grid;gap:12px}
 .pc-yr{margin-top:-2px;font-size:12.5px;line-height:18px;color:var(--sub)}
 .pc-yr b{color:var(--ink);font-weight:700}
-.pc-c{margin-top:18px;display:grid;gap:12px}
-.pc-fixed{height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;background:#F7F9FB;box-shadow:inset 0 0 0 1px #EDF0F4;font-size:13.5px;font-style:italic;color:var(--sub);margin-top:24px}
-.pc-a{margin-top:20px}
+.pc-a{align-self:end;margin-top:14px}
 .pc-b{width:100%;justify-content:center}
-.pc-f{margin-top:24px;padding-top:20px;border-top:1px solid #EEF1F4}
-.pc-f h4{font-size:13px;font-weight:700;color:var(--ink)}
-.pc-f ul{list-style:none;margin-top:12px;display:grid;gap:10px}
-.pc-f li{position:relative;padding-left:26px;font-size:14px;line-height:21px;color:var(--body)}
-.pc-f li::before{content:'';position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:rgba(37,99,235,.10) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%232563EB' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/10px no-repeat}
+.pc-f{margin-top:22px;padding:18px 16px 18px;border-radius:16px;background:#F7F9FB;box-shadow:inset 0 0 0 1px #EEF1F4}
+.pc-f h4{font-size:12.5px;line-height:16px;font-weight:700;color:var(--ink)}
+.pc-f ul{list-style:none;margin-top:12px;display:grid;gap:9px}
+.pc-f li{position:relative;padding-left:25px;font-size:13.5px;line-height:20px;color:var(--body)}
+.pc-f li::before{content:'';position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%232563EB' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:inset 0 0 0 1px rgba(37,99,235,.22)}
 .pc-f li i{font-style:normal;color:var(--mute)}
-/* Pro: blue glass */
-.pc.pro{overflow:visible;color:#fff;background:linear-gradient(160deg,#3B7BF6,#2563EB 50%,#1D4FD8);box-shadow:0 40px 70px -36px rgba(37,99,235,.8),inset 0 1px 0 rgba(255,255,255,.25)}
-.pc.pro:hover{box-shadow:0 50px 80px -36px rgba(37,99,235,.85),inset 0 1px 0 rgba(255,255,255,.25)}
-.pc.pro .sheen,.pc.pro .rim{border-radius:inherit}
+
+/* tags ride on the card's top edge */
+.pc-h{position:relative}
+.tag{position:absolute;top:-38px;left:0;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pc.pro .tag{color:var(--blue);background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  box-shadow:0 8px 18px -8px rgba(16,24,40,.35),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.9)}
+.tag.g{color:var(--sub);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px #E4E7EC,0 8px 18px -10px rgba(16,24,40,.3)}
+
+/* Pro: blue glass card */
+.pc.pro{color:#fff;background:linear-gradient(165deg,#3D7CF6 0%,#2563EB 48%,#1C4ED6 100%);box-shadow:0 44px 80px -40px rgba(37,99,235,.85),inset 0 1px 0 rgba(255,255,255,.28)}
+.pc.pro:hover{box-shadow:0 54px 90px -40px rgba(37,99,235,.9),inset 0 1px 0 rgba(255,255,255,.28)}
+.pc.pro>.sheen{background:radial-gradient(260px 200px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.pc.pro>.spot{background:radial-gradient(180px 140px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}
 .pc.pro .pc-h h3,.pc.pro .pc-p .pr,.pc.pro .pc-f h4{color:#fff}
-.pc.pro .pc-h p,.pc.pro .pc-p>span,.pc.pro .pc-f li{color:rgba(255,255,255,.86)}
-.pc.pro .pc-f li i{color:rgba(255,255,255,.6)}
-.pc.pro .pc-f{border-top-color:rgba(255,255,255,.18)}
-.pc.pro .pc-f li::before{background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23fff' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/10px no-repeat}
+.pc.pro .pc-h p,.pc.pro .pc-p>span,.pc.pro .pc-f li{color:rgba(255,255,255,.88)}
+.pc.pro .pc-f li i{color:rgba(255,255,255,.62)}
+.pc.pro .pc-f{background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+.pc.pro .pc-f li::before{background:rgba(255,255,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23fff' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/9px no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 
-/* dropdowns: a glass menu that drops from the field */
+/* ---------- dropdowns: a frosted glass menu, a liquid pill that slides to the option under the pointer ---------- */
 .dd{position:relative}
-.dd label{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--sub);margin-bottom:6px}
-.dd-b{width:100%;height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;border:0;border-radius:12px;background:#F7F9FB;cursor:pointer;
-  box-shadow:inset 0 0 0 1px #E4E7EC;font:600 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);transition:box-shadow .3s var(--soft),background .3s var(--soft)}
-.dd-b:hover{box-shadow:inset 0 0 0 1px #CFD6E0;background:#fff}
-.dd.open .dd-b,.dd-b:focus-visible{outline:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue),0 0 0 4px rgba(37,99,235,.12)}
-.dd-b i{width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .45s var(--out)}
-.dd.open .dd-b i{transform:rotate(180deg)}
-.dd-m{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;list-style:none;padding:6px;border-radius:14px;
-  background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
-  box-shadow:0 0 0 1px rgba(16,24,40,.08),0 24px 48px -18px rgba(16,24,40,.35),inset 0 1px 0 #fff;
-  opacity:0;transform:translateY(-6px) scale(.98);transform-origin:50% 0;pointer-events:none;transition:opacity .22s var(--soft),transform .4s var(--out)}
+.dd label{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--sub);margin-bottom:7px}
+.dd-b{width:100%;height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;border:0;border-radius:13px;background:#F5F7FA;cursor:pointer;
+  box-shadow:inset 0 0 0 1px #E4E7EC;font:650 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);transition:box-shadow .3s var(--soft),background .3s var(--soft)}
+.dd-b:hover{box-shadow:inset 0 0 0 1px #CBD3DE,0 6px 14px -10px rgba(16,24,40,.35);background:#fff}
+.dd.open .dd-b,button.dd-b:focus-visible{outline:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue),0 0 0 4px rgba(37,99,235,.12)}
+.dd-b>i{width:16px;height:16px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%23667085' d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .5s var(--out)}
+.dd.open .dd-b>i{transform:rotate(180deg)}
+.dd-m{position:absolute;left:-4px;right:-4px;top:calc(100% + 8px);z-index:30;list-style:none;padding:6px;border-radius:16px;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:0 0 0 .5px rgba(16,24,40,.10),0 28px 56px -20px rgba(16,24,40,.42),inset 0 1px 1px rgba(255,255,255,.95);
+  opacity:0;transform:translateY(-8px) scale(.97);transform-origin:50% 0;pointer-events:none;transition:opacity .22s var(--soft),transform .5s var(--out)}
+.dd-m::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(105deg,#fff,rgba(255,255,255,.25) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.3) 78%,#fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .dd.open .dd-m{opacity:1;transform:none;pointer-events:auto}
-.dd-m li{display:flex;align-items:center;justify-content:space-between;gap:10px;height:40px;padding:0 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .2s var(--soft),color .2s var(--soft)}
-.dd-m li em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--sub)}
-.dd-m li:hover,.dd-m li.kb{background:rgba(37,99,235,.08);color:var(--blue)}
+.dd-m .hl{position:absolute;left:6px;right:6px;border-radius:10px;background:rgba(37,99,235,.09);box-shadow:inset 0 0 0 1px rgba(37,99,235,.10);opacity:0;pointer-events:none}
+.dd-m .hl.on{opacity:1}
+.dd-m li{position:relative;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer;transition:color .25s var(--soft)}
+.dd-m li em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.dd-m li.kb,.dd-m li:hover{color:var(--blue)}
+.dd-m li[aria-selected=true]::after{content:'';width:14px;height:14px;margin-right:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%232563EB' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/12px no-repeat}
 .dd-m li[aria-selected=true]{color:var(--blue)}
-.dd-m li[aria-selected=true]::after{content:'';width:14px;height:14px;margin-left:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%232563EB' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/12px no-repeat}
-.dd-m li[aria-selected=true] em{margin-left:auto;margin-right:-4px}
-.pc.pro .dd label{color:rgba(255,255,255,.8)}
-.pc.pro .dd-b{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);color:#fff}
+.dd.lk .dd-b{cursor:default;color:var(--sub);background:#F7F9FB;box-shadow:inset 0 0 0 1px #EDF0F4}
+.dd.lk .dd-b svg{width:15px;height:15px;fill:var(--mute)}
+.pc.pro .dd label{color:rgba(255,255,255,.82)}
+.pc.pro .dd-b{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 0 rgba(255,255,255,.18);color:#fff}
 .pc.pro .dd-b:hover{background:rgba(255,255,255,.2)}
-.pc.pro .dd.open .dd-b{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1.5px #fff,0 0 0 4px rgba(255,255,255,.18)}
-.pc.pro .dd-b i{filter:brightness(0) invert(1)}
+.pc.pro .dd.open .dd-b,.pc.pro button.dd-b:focus-visible{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1.5px #fff,0 0 0 4px rgba(255,255,255,.18)}
+.pc.pro .dd-b>i{filter:brightness(0) invert(1)}
 
-/* enterprise: space kept for the package */
-.pp-ent{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border-radius:20px;
-  background:repeating-linear-gradient(135deg,#FAFBFC 0 10px,#F5F7FA 10px 20px);box-shadow:inset 0 0 0 1.5px #E1E5EB}
-.pe-l{display:flex;align-items:center;gap:22px}
-.pe-l h3{font-size:19px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
-.pe-ph{display:flex;gap:10px}
-.pe-ph i{display:block;height:10px;border-radius:5px;background:#E6EAF0}
-.pe-ph i:first-child{width:220px}.pe-ph i:last-child{width:140px}
+/* agency workspaces: a switch whose pill turns to liquid glass while it moves */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;height:54px;padding:4px;border-radius:14px;background:#EEF1F5;box-shadow:inset 0 1px 2px rgba(16,24,40,.06)}
+.seg .tp{position:absolute;top:4px;bottom:4px;z-index:1;border-radius:11px;background:#fff;pointer-events:none;
+  box-shadow:0 1px 2px rgba(16,24,40,.10),0 0 0 1px rgba(16,24,40,.04),0 8px 16px -10px rgba(16,24,40,.30);transition:background-color .25s var(--soft)}
+.seg .tp::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;opacity:0;transition:opacity .3s var(--soft);
+  background:linear-gradient(105deg,#fff,rgba(255,255,255,.25) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.3) 78%,#fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.seg .tp.lq{z-index:3;background-color:rgba(255,255,255,.14);-webkit-backdrop-filter:url(#lgSeg);backdrop-filter:url(#lgSeg);
+  box-shadow:0 0 0 .5px rgba(16,24,40,.10),0 14px 26px -12px rgba(16,24,40,.40),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5)}
+.seg .tp.lq::after{opacity:1}
+.seg button{position:relative;z-index:2;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--sub);transition:color .4s var(--soft)}
+.seg button b{font-size:14px;line-height:17px;font-weight:700}
+.seg button span{font-size:11px;line-height:13px;font-weight:650;color:var(--mute);transition:color .4s var(--soft)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected=true]{color:var(--ink)}
+.seg button[aria-selected=true] span{color:var(--blue)}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:11px}
 
-/* credits */
-.pp .pp-credits{padding-top:120px}
-.pp-cr{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.crc{display:flex;gap:24px;align-items:flex-start;padding:28px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35)}
-.cr-n{flex:none;width:96px;height:96px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F2F6FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.18);color:var(--blue)}
-.cr-n b{font-size:40px;line-height:44px;font-weight:800;letter-spacing:-.03em}
+/* ---------- enterprise: a calm dark glass band, kept for the package details ---------- */
+.pp-ent{position:relative;overflow:hidden;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 20px 20px 22px;border-radius:22px;
+  background:linear-gradient(100deg,#0B1322,#101B33 60%,#0D1630);box-shadow:0 30px 60px -40px rgba(12,20,36,.7)}
+.pp-ent::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.11) 1px,transparent 1.2px) 0 0/16px 16px;-webkit-mask:linear-gradient(90deg,transparent 25%,#000 85%);mask:linear-gradient(90deg,transparent 25%,#000 85%)}
+.pp-ent::after{content:'';position:absolute;left:-80px;top:-110px;width:420px;height:280px;pointer-events:none;background:radial-gradient(closest-side,rgba(37,99,235,.5),rgba(37,99,235,0))}
+.pp-ent>.sheen{background:radial-gradient(300px 160px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+.pp-ent>.spot{background:radial-gradient(200px 120px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
+.pe-l{display:flex;align-items:center;gap:14px}
+.pe-l img{width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pe-l h3{font-size:20px;font-weight:750;letter-spacing:-.02em;color:#fff}
+
+/* ---------- credits ---------- */
+.pp-cr{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.crc{display:flex;gap:22px;align-items:flex-start;padding:26px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
+.crc:hover,.adc:hover{box-shadow:0 0 0 1px #DCE2EA,0 40px 64px -42px rgba(16,24,40,.4);transform:translateY(-3px)}
+.cr-n{flex:none;width:92px;height:92px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F2F6FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.16);color:var(--blue);transition:transform .6s var(--out)}
+.crc:hover .cr-n{transform:scale(1.04) rotate(-2deg)}
+.cr-n b{font-size:40px;line-height:42px;font-weight:800;letter-spacing:-.03em}
 .cr-n span{font-size:11.5px;font-weight:700;text-align:center;line-height:14px}
-.cr-n.adv{background:linear-gradient(160deg,#3B7BF6,#1D4FD8);color:#fff;box-shadow:0 14px 28px -14px rgba(37,99,235,.7),inset 0 1px 0 rgba(255,255,255,.3)}
-.crc h3{font-size:19px;line-height:26px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
-.crc p{margin-top:8px;font-size:15px;line-height:24px;color:var(--body)}
-.pp-safe{margin-top:20px;padding:26px 28px;border-radius:20px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E8EBF0}
-.pp-safe h3{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:750;color:var(--ink)}
+.cr-n.adv{background:linear-gradient(160deg,#3D7CF6,#1C4ED6);color:#fff;box-shadow:0 14px 28px -14px rgba(37,99,235,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.crc h3{font-size:18px;line-height:26px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.crc p{margin-top:6px;font-size:15px;line-height:24px;color:var(--body)}
+.pp-safe{margin-top:16px;padding:24px 26px;border-radius:22px;background:#F7F9FB;box-shadow:inset 0 0 0 1px #E8EBF0}
+.pp-safe h3{display:flex;align-items:center;gap:10px;font-size:15.5px;font-weight:750;color:var(--ink)}
 .pp-safe h3 svg{width:22px;height:22px}
-.pp-safe ul{list-style:none;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pp-safe li{font-size:14.5px;line-height:23px;color:var(--body);padding-left:16px;border-left:2px solid rgba(37,99,235,.25)}
+.pp-safe ul{list-style:none;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pp-safe li{display:flex;gap:12px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #EBEEF2;font-size:14px;line-height:22px;color:var(--body);transition:box-shadow .4s var(--soft),transform .5s var(--out)}
+.pp-safe li:hover{box-shadow:0 0 0 1px #DCE2EA,0 18px 30px -22px rgba(16,24,40,.35);transform:translateY(-2px)}
+.pp-safe li>svg{flex:none;width:34px;height:34px;padding:8px;border-radius:10px;background:#F2F6FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.14)}
 .pp-safe li b{color:var(--ink)}
 
-/* add-ons */
-.pp .pp-adds{padding-top:120px}
-.pp-ad{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.adc{padding:26px 26px 28px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
-.adc:hover{box-shadow:0 0 0 1px #D5DCE6,0 36px 64px -40px rgba(16,24,40,.38);transform:translateY(-3px)}
-.adc h3{font-size:17px;line-height:24px;font-weight:750;letter-spacing:-.015em;color:var(--ink)}
-.ad-p{margin-top:12px;font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+/* ---------- add-ons ---------- */
+.pp-ad{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.adc{padding:24px 24px 26px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
+.ad-i{display:grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border-radius:13px;background:#F2F6FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.14);transition:transform .6s var(--out)}
+.adc:hover .ad-i{transform:scale(1.06) rotate(-3deg)}
+.ad-i svg{width:21px;height:21px}
+.adc h3{font-size:16.5px;line-height:24px;font-weight:750;letter-spacing:-.015em;color:var(--ink)}
+.ad-p{margin-top:8px;font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
 .ad-p span{font-size:14px;font-weight:600;letter-spacing:0;color:var(--sub)}
-.ad-on{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ad-on{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ad-on span{font-size:12px;font-weight:600;color:var(--mute);margin-right:2px}
 .ad-on i{font-style:normal;height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:12px;background:#F2F6FF;color:var(--blue);font-size:12px;font-weight:700}
-.adc p{margin-top:14px;font-size:14.5px;line-height:23px;color:var(--body)}
+.adc p{margin-top:14px;padding-top:14px;border-top:1px solid #EEF1F4;font-size:14.5px;line-height:23px;color:var(--body)}
 
-/* agency pool diagram */
-.pp .pp-agency{padding-top:120px}
-.pool{margin-top:48px;padding:34px 40px 36px;border-radius:24px;background-color:#FBFCFD;
+/* ---------- agency pool diagram ---------- */
+.pool{margin-top:44px;padding:32px 36px 34px;border-radius:24px;background-color:#FBFCFD;
   background-image:radial-gradient(circle,#D5DBE3 1.15px,transparent 1.3px);background-size:16px 16px;box-shadow:inset 0 0 0 1px #E4E7EC}
 .pl-org{position:relative;z-index:1;width:560px;margin:0 auto;display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;padding:20px 22px;border-radius:18px;background:#fff;
   box-shadow:0 0 0 1px #E4E7EC,0 24px 48px -30px rgba(16,24,40,.35)}
@@ -916,38 +965,66 @@ body.pp-page .more{top:0}
 .pl-org b{display:block;font-size:16px;font-weight:750;color:var(--ink)}
 .pl-org>div>span{display:block;font-size:13.5px;color:var(--sub);margin-top:2px}
 .pl-bar{grid-column:1/-1;display:flex;height:12px;border-radius:6px;overflow:hidden;background:#EEF1F5;gap:2px}
-.pl-bar i{display:block;width:0;background:var(--c);transition:width 1.1s var(--out)}
+.pl-bar i{display:block;width:0;background:var(--c);transition:width 1.1s var(--out),opacity .35s var(--soft)}
 .pl-bar i.rest{background:repeating-linear-gradient(135deg,#DCE2EA 0 5px,#EEF1F5 5px 10px)}
 .pool.in .pl-bar i{width:var(--w)}
-.pool.in .pl-bar i:nth-child(2){transition-delay:.15s}.pool.in .pl-bar i:nth-child(3){transition-delay:.3s}.pool.in .pl-bar i:nth-child(4){transition-delay:.45s}
-.pl-w{display:block;width:100%;height:70px}
-.pl-w path{fill:none;stroke:#B4BDCA;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.pool.in .pl-bar i:nth-child(2){transition-delay:.15s,0s}.pool.in .pl-bar i:nth-child(3){transition-delay:.3s,0s}.pool.in .pl-bar i:nth-child(4){transition-delay:.45s,0s}
+.pool.focus .pl-bar i:not(.hot){opacity:.28}
+.pl-w{display:block;width:100%;height:70px;overflow:visible}
+.pl-w path{fill:none;stroke:#B4BDCA;stroke-width:1.6;vector-effect:non-scaling-stroke;transition:stroke .35s var(--soft),stroke-width .35s var(--soft),opacity .35s var(--soft)}
 .pl-w path.dash{stroke-dasharray:5 5}
-.pl-ws{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.pws{padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E4E7EC,0 20px 40px -30px rgba(16,24,40,.3)}
-.pws>span{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--sub)}
+.pool.focus .pl-w path:not(.hot){opacity:.35}
+.pl-w path.hot{stroke:var(--hc,#2563EB);stroke-width:2.4}
+.pl-ws{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pws{padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E4E7EC,0 20px 40px -30px rgba(16,24,40,.3);transition:box-shadow .4s var(--soft),transform .5s var(--out),opacity .35s var(--soft);cursor:default}
+.pws:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px var(--c,#C9D1DC),0 24px 40px -26px rgba(16,24,40,.35)}
+.pool.focus .pws:not(:hover){opacity:.6}
+.pws>span{display:block;font-size:12px;font-weight:700;letter-spacing:.01em;color:var(--sub)}
 .pws>b{display:block;margin-top:4px;font-size:17px;font-weight:750;color:var(--ink)}
 .pws-bar{margin-top:14px;height:8px;border-radius:4px;background:#EEF1F5;overflow:hidden}
 .pws-bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c);transition:width 1.1s var(--out) .5s}
 .pool.in .pws-bar i{width:var(--w)}
-.pws em{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:600;color:var(--c)}
+.pws em{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:650;color:var(--c)}
 .pws.rest{background:repeating-linear-gradient(135deg,#fff 0 8px,#F7F9FB 8px 16px);box-shadow:inset 0 0 0 1.5px #DCE2EA}
+.pws.rest:hover{box-shadow:inset 0 0 0 1.5px #B4BDCA,0 24px 40px -26px rgba(16,24,40,.3)}
 .pws.rest p{margin-top:8px;font-size:13px;line-height:19px;color:var(--sub)}
 
-/* agency tiers table */
-.pp-tiers{margin-top:28px;padding:28px 30px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35)}
-.pp-tiers>p{max-width:860px;font-size:15px;line-height:24px;color:var(--body)}
+/* ---------- agency tiers table: a liquid highlight that follows the pointer and rests on the chosen tier ---------- */
+.pp-tiers{margin-top:16px;padding:28px 30px 22px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35)}
+.pp-tiers>p{max-width:880px;font-size:15px;line-height:24px;color:var(--body)}
 .pp-tiers>p+p{margin-top:10px}
 .pp-tiers>p b{color:var(--ink)}
-.tt{margin-top:22px;display:grid}
-.tr{display:grid;grid-template-columns:1.1fr 1fr 1fr .9fr 1.25fr 1fr 1fr;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid #F0F2F5;font-size:14px;color:var(--body);border-radius:10px;transition:background .25s var(--soft)}
-.tr:not(.th):hover{background:#F7F9FC}
+.tt{position:relative;margin-top:22px;display:grid}
+.tt .hl{position:absolute;left:0;right:0;border-radius:12px;background:#F3F7FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.14),0 10px 20px -16px rgba(37,99,235,.45);pointer-events:none;opacity:0}
+.tt .hl.on{opacity:1}
+.tt .hl::before{content:'';position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--blue)}
+.tr{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr 1fr .9fr 1.25fr 1fr 1fr;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid #F0F2F5;font-size:14px;color:var(--body)}
 .tr.th{border-top:0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
 .tr.th i{font-style:normal;text-transform:none;letter-spacing:0}
+.tr[data-w]{cursor:pointer}
+.tr[data-w]:focus-visible{outline:0}
 .tr span b{color:var(--ink);font-weight:700}
 .tr span:first-child b{margin-right:6px}
 .tr i{font-style:normal;color:var(--mute)}
 .tr.sc span:nth-child(n+2){color:var(--ink);font-weight:600}
+.tr.on span:nth-child(4) b{color:var(--blue)}
+.pp-offer{position:relative}
+.pc-c:has(.dd.open){z-index:6}
+.pc:has(.dd.open){z-index:4}
+
+/* polish */
+.pp-offer{grid-template-columns:286px 1fr}
+.po-h b{font-size:20px;line-height:26px;white-space:nowrap}
+.po-s strong{display:block;margin:2px 0 1px;font-size:28px;line-height:32px;vertical-align:0}
+.po-s p{margin-top:0}
+.po-s p.po-l{margin-top:6px}
+.seg{height:46px}
+.seg button{flex-direction:row;align-items:baseline;gap:6px}
+.seg button b{font-size:13.5px}
+.dd label{margin-bottom:7px}
+.seg button{align-items:center}
+.seg button span{line-height:17px}
+.dd-m{background:rgba(255,255,255,.86)}
 
 </style>
 </head>
@@ -1000,13 +1077,13 @@ body.pp-page .more{top:0}
       <div class="eb sr"><i></i>Pricing</div>
       <h2 class="sr" style="--d:80ms">Pricing &amp; <em>Plans</em></h2>
     </div>
-    <div class="pp-offer sr" style="--d:180ms"><i class="sheen"></i><i class="rim"></i>
-      <div class="po-h"><span class="po-k">Launch offer</span><b>Product Hunt Early Access</b></div>
-      <div class="po-s">
-        <div><b>First 10 customers</b><span>$29/month for the first 12 months.</span></div>
-        <div><b>Next 25 customers</b><span>$39/month for the first 12 months.</span></div>
-        <div><b>After launch</b><span>standard published pricing.</span></div>
-      </div>
+    <div class="pp-offer sr" style="--d:180ms">
+      <div class="po-h"><span class="po-k"><i></i>Launch offer</span><b>Product Hunt Early Access</b></div>
+      <ol class="po-s" id="poS"><i class="tp" aria-hidden="true"></i>
+        <li><span class="po-n">1</span><b>First 10 customers</b><p><strong>$29</strong>/month for the first 12 months.</p></li>
+        <li><span class="po-n">2</span><b>Next 25 customers</b><p><strong>$39</strong>/month for the first 12 months.</p></li>
+        <li><span class="po-n">3</span><b>After launch</b><p class="po-l">standard published pricing.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -1016,10 +1093,10 @@ body.pp-page .more{top:0}
       <article class="pc sr" data-plan="free">
         <div class="pc-h"><h3>Free Sandbox</h3><p>Explore &amp; build</p></div>
         <div class="pc-p"><b class="pr" data-v="0">$0</b><span>/ mo</span></div>
-        <div class="pc-c"><div class="pc-fixed">Fixed allocation</div></div>
+        <div class="pc-c"><div class="dd lk"><label>Fixed allocation</label><div class="dd-b">250 credits / mo<svg viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg></div></div></div>
         <div class="pc-a"><span class="btn s pc-b" data-go="#beta-access">Start Free Sandbox</span></div>
         <div class="pc-f"><h4>Included:</h4><ul>
-          <li>250 credits / mo</li><li>1 active pricing engine</li><li>Unlimited 0-credit Draft &amp; Test runs</li><li>Standard rules + REST API &amp; MCP access</li></ul></div>
+          <li class="lp">250 credits / mo</li><li class="lp">1 active pricing engine</li><li class="lp">Unlimited 0-credit Draft &amp; Test runs</li><li class="lp">Standard rules + REST API &amp; MCP access</li></ul></div>
       </article>
       <article class="pc sr" data-plan="starter" style="--d:80ms">
         <div class="pc-h"><h3>Starter</h3><p>For one application or workflow</p></div>
@@ -1029,9 +1106,9 @@ body.pp-page .more{top:0}
           <ul class="dd-m" role="listbox"><li data-v="49">500 credits<em>$49/mo</em></li><li data-v="79">1,000 credits<em>$79/mo</em></li><li data-v="99">2,500 credits<em>$99/mo</em></li></ul></div></div>
         <div class="pc-a"><span class="btn p pc-b" data-go="#beta-access">Get Started</span></div>
         <div class="pc-f"><h4>Everything in Free, plus:</h4><ul>
-          <li>1 active pricing engine</li><li>Standard rules + REST API &amp; MCP</li><li>Execution history &amp; usage dashboard</li><li>Email support</li></ul></div>
+          <li class="lp">1 active pricing engine</li><li class="lp">Standard rules + REST API &amp; MCP</li><li class="lp">Execution history &amp; usage dashboard</li><li class="lp">Email support</li></ul></div>
       </article>
-      <article class="pc pro sr" data-plan="pro" style="--d:160ms"><i class="sheen"></i><i class="rim"></i>
+      <article class="pc pro sr" data-plan="pro" style="--d:160ms">
         <div class="pc-h"><h3>Pro <span class="tag">Most Popular</span></h3><p>For complex rules &amp; multiple services</p></div>
         <div class="pc-p"><b class="pr" data-v="149">$149</b><span>/ mo</span></div>
         <div class="pc-c"><div class="dd" data-k="credits"><label>Select monthly credits</label>
@@ -1039,28 +1116,27 @@ body.pp-page .more{top:0}
           <ul class="dd-m" role="listbox"><li data-v="149">2,500 credits<em>$149/mo</em></li><li data-v="199">5,000 credits<em>$199/mo</em></li></ul></div></div>
         <div class="pc-a"><span class="btn w pc-b" data-go="#beta-access">Start with Pro</span></div>
         <div class="pc-f"><h4>Everything in Starter, plus:</h4><ul>
-          <li>Up to 3 active engines <i>(+$20/mo per extra engine)</i></li><li>CSV lookup tables &amp; shared global variables</li><li>Version history &amp; audit trail</li><li>Execution traces &amp; replay <i>(1 credit)</i></li><li>Priority email support</li></ul></div>
+          <li class="lp">Up to 3 active engines <i>(+$20/mo per extra engine)</i></li><li class="lp">CSV lookup tables &amp; shared global variables</li><li class="lp">Version history &amp; audit trail</li><li class="lp">Execution traces &amp; replay <i>(1 credit)</i></li><li class="lp">Priority email support</li></ul></div>
       </article>
       <article class="pc sr" data-plan="agency" style="--d:240ms">
         <div class="pc-h"><h3>Agency / Franchise <span class="tag g">Configurable</span></h3><p>For multi-client agencies &amp; franchises</p></div>
         <div class="pc-p"><small class="from">From</small><b class="pr" data-v="299">$299</b><span>/ mo</span></div>
         <div class="pc-c">
           <div class="dd" data-k="ws"><label>Isolated Workspaces</label>
-            <button type="button" class="dd-b" aria-haspopup="listbox"><span></span><i></i></button>
-            <ul class="dd-m" role="listbox"><li data-v="base">Up to 5 workspaces<em>Base</em></li><li data-v="scale">Up to 25 workspaces<em>Scale</em></li></ul></div>
+            <div class="seg" id="agWs" role="tablist" aria-label="Isolated Workspaces"><i class="tp"></i><button type="button" role="tab" data-v="base" aria-selected="true"><b>Up to 5</b><span>Base</span></button><button type="button" role="tab" data-v="scale" aria-selected="false"><b>Up to 25</b><span>Scale</span></button></div></div>
           <div class="dd" data-k="pool"><label>Pooled Monthly Credits</label>
             <button type="button" class="dd-b" aria-haspopup="listbox"><span></span><i></i></button>
-            <ul class="dd-m" role="listbox"></ul></div><div class="pc-yr" id="agYr"></div></div>
+            <ul class="dd-m" role="listbox"></ul></div></div>
         <div class="pc-a"><span class="btn p pc-b" data-go="#beta-access">Configure Agency Plan</span></div>
         <div class="pc-f"><h4>Everything in Pro, plus:</h4><ul>
-          <li>Isolated client workspaces <i>(separate API keys, Stripe &amp; GHL)</i></li><li>Blueprint cloning &amp; versioning across workspaces</li><li>Pooled credits + per-workspace usage breakdown</li><li>Dedicated onboarding call <i>(+ Slack channel on 25-workspace tier)</i></li></ul></div>
+          <li class="lp">Isolated client workspaces <i>(separate API keys, Stripe &amp; GHL)</i></li><li class="lp">Blueprint cloning &amp; versioning across workspaces</li><li class="lp">Pooled credits + per-workspace usage breakdown</li><li class="lp">Dedicated onboarding call <i>(+ Slack channel on 25-workspace tier)</i></li></ul></div>
       </article>
     </div>
 
     <!-- space for the enterprise package (details to come) -->
     <div class="pp-ent sr" id="enterprise">
-      <div class="pe-l"><h3>Enterprise</h3><p class="pe-ph"><i></i><i></i></p></div>
-      <span class="btn s">Contact Sales</span>
+      <div class="pe-l"><img src="assets/mark.png" alt=""><h3>Enterprise</h3></div>
+      <span class="btn w">Contact Sales</span>
     </div>
   </section>
 
@@ -1068,16 +1144,16 @@ body.pp-page .more{top:0}
   <section class="sec pp-credits" id="credits">
     <div class="sh"><h2 class="sr">How Credits Work</h2></div>
     <div class="pp-cr">
-      <div class="crc sr"><div class="cr-n"><b>1</b><span>Credit</span></div><div><h3>Standard Execution</h3>
-        <p>Formulas, conditional if/then branching, basic pricing rules, REST API calls, and MCP tool executions.</p></div></div>
-      <div class="crc sr" style="--d:80ms"><div class="cr-n adv"><b>3</b><span>Credits Flat</span></div><div><h3>Advanced Execution</h3>
-        <p>Any engine using CSV lookup tables, shared global variables, approval workflows (Needs Approval), or policy guardrails—always capped at 3 credits flat per run, no matter how many advanced features fire together.</p></div></div>
+      <div class="crc lbox sr"><div class="cr-n"><b>1</b><span>Credit</span></div><div><h3>Standard Execution</h3>
+        <p class="lp">Formulas, conditional if/then branching, basic pricing rules, REST API calls, and MCP tool executions.</p></div></div>
+      <div class="crc lbox sr" style="--d:80ms"><div class="cr-n adv"><b>3</b><span>Credits Flat</span></div><div><h3>Advanced Execution</h3>
+        <p class="lp">Any engine using CSV lookup tables, shared global variables, approval workflows (Needs Approval), or policy guardrails—always capped at 3 credits flat per run, no matter how many advanced features fire together.</p></div></div>
     </div>
     <div class="pp-safe sr" style="--d:120ms"><h3><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>Zero-Surprise Billing Safeguards:</h3>
       <ul>
-        <li><b>0 credits</b> for Draft/Sandbox tests and failed executions (1 credit for production replays).</li>
-        <li><b>Idempotency protection:</b> Retries with the same idempotency key never double-charge.</li>
-        <li><b>Opt-in overages ($15 / 1,000 credits):</b> Alerts fire at 80% and 100% usage, hard spending caps are built in, and we never auto-upgrade your tier without your approval.</li>
+        <li><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg><div class="lp"><b>0 credits</b> for Draft/Sandbox tests and failed executions (1 credit for production replays).</div></li>
+        <li><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg><div class="lp"><b>Idempotency protection:</b> Retries with the same idempotency key never double-charge.</div></li>
+        <li><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg><div class="lp"><b>Opt-in overages ($15 / 1,000 credits):</b> Alerts fire at 80% and 100% usage, hard spending caps are built in, and we never auto-upgrade your tier without your approval.</div></li>
       </ul>
     </div>
   </section>
@@ -1086,15 +1162,15 @@ body.pp-page .more{top:0}
   <section class="sec pp-adds" id="addons">
     <div class="sh"><h2 class="sr">Recommended Add-Ons</h2></div>
     <div class="pp-ad">
-      <div class="adc sr"><h3>Extra Credit Top-Up Pack</h3><div class="ad-p">$15 <span>/ 1,000 credits</span></div>
+      <div class="adc lbox sr"><span class="ad-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg></span><h3>Extra Credit Top-Up Pack</h3><div class="ad-p">$15 <span>/ 1,000 credits</span></div>
         <div class="ad-on"><span>Available on</span><i>Starter</i><i>Pro</i><i>Agency</i></div>
-        <p>Lets users buy extra capacity mid-month (or opt into auto-top-ups) without bumping up a whole tier.</p></div>
-      <div class="adc sr" style="--d:80ms"><h3>Extra Active Pricing Engine</h3><div class="ad-p">$20 <span>/ mo per engine</span></div>
+        <p class="lp">Lets users buy extra capacity mid-month (or opt into auto-top-ups) without bumping up a whole tier.</p></div>
+      <div class="adc lbox sr" style="--d:80ms"><span class="ad-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg></span><h3>Extra Active Pricing Engine</h3><div class="ad-p">$20 <span>/ mo per engine</span></div>
         <div class="ad-on"><span>Available on</span><i>Starter</i><i>Pro</i></div>
-        <p>Lets a builder run a 2nd or 4th live pricing graph without jumping to the next plan.</p></div>
-      <div class="adc sr" style="--d:160ms"><h3>Extra Isolated Workspace</h3><div class="ad-p">$25 <span>/ mo per workspace</span></div>
+        <p class="lp">Lets a builder run a 2nd or 4th live pricing graph without jumping to the next plan.</p></div>
+      <div class="adc lbox sr" style="--d:160ms"><span class="ad-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></span><h3>Extra Isolated Workspace</h3><div class="ad-p">$25 <span>/ mo per workspace</span></div>
         <div class="ad-on"><span>Available on</span><i>Agency Base (5 ws)</i></div>
-        <p>Bridges the gap between 5 workspaces ($299) and 25 workspaces ($499) for agencies with 6–12 clients.</p></div>
+        <p class="lp">Bridges the gap between 5 workspaces ($299) and 25 workspaces ($499) for agencies with 6–12 clients.</p></div>
     </div>
   </section>
 
@@ -1103,27 +1179,27 @@ body.pp-page .more{top:0}
     <div class="sh"><h2 class="sr">How Agency Pooled Credits Work</h2></div>
     <div class="pool sr" id="pool">
       <div class="pl-org"><span class="pl-ic"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></span><div><b>Agency Organization</b><span>10,000 Pooled Credits / mo</span></div>
-        <div class="pl-bar"><i style="--w:35%;--c:#0B84C6"></i><i style="--w:20%;--c:#8A3FD9"></i><i style="--w:15%;--c:#0E8F84"></i><i class="rest" style="--w:30%"></i></div></div>
-      <svg class="pl-w" viewBox="0 0 1040 70" preserveAspectRatio="none" aria-hidden="true"><path d="M520 0 C520 40 130 30 130 70"/><path d="M520 0 C520 40 390 30 390 70"/><path d="M520 0 C520 40 650 30 650 70"/><path class="dash" d="M520 0 C520 40 910 30 910 70"/></svg>
+        <div class="pl-bar" id="plBar"><i style="--w:35%;--c:#0B84C6"></i><i style="--w:20%;--c:#8A3FD9"></i><i style="--w:15%;--c:#0E8F84"></i><i class="rest" style="--w:30%"></i></div></div>
+      <svg class="pl-w" id="plW" viewBox="0 0 1040 70" preserveAspectRatio="none" aria-hidden="true"><path d="M520 0 C520 40 130 30 130 70"/><path d="M520 0 C520 40 390 30 390 70"/><path d="M520 0 C520 40 650 30 650 70"/><path class="dash" d="M520 0 C520 40 910 30 910 70"/></svg>
       <div class="pl-ws">
-        <div class="pws" style="--c:#0B84C6;--w:35%"><span>Client Workspace A</span><b>HVAC</b><div class="pws-bar"><i></i></div><em>3,500 credits used</em></div>
-        <div class="pws" style="--c:#8A3FD9;--w:20%"><span>Client Workspace B</span><b>Cleaning</b><div class="pws-bar"><i></i></div><em>2,000 credits used</em></div>
-        <div class="pws" style="--c:#0E8F84;--w:15%"><span>Client Workspace C</span><b>Roofing</b><div class="pws-bar"><i></i></div><em>1,500 credits used</em></div>
-        <div class="pws rest"><span>Remaining Shared Pool</span><b>3,000 credits</b><p>No per-client billing micromanagement.</p></div>
+        <div class="pws" data-k="0" style="--c:#0B84C6;--w:35%"><span>Client Workspace A</span><b>HVAC</b><div class="pws-bar"><i></i></div><em>3,500 credits used</em></div>
+        <div class="pws" data-k="1" style="--c:#8A3FD9;--w:20%"><span>Client Workspace B</span><b>Cleaning</b><div class="pws-bar"><i></i></div><em>2,000 credits used</em></div>
+        <div class="pws" data-k="2" style="--c:#0E8F84;--w:15%"><span>Client Workspace C</span><b>Roofing</b><div class="pws-bar"><i></i></div><em>1,500 credits used</em></div>
+        <div class="pws rest" data-k="3"><span>Remaining Shared Pool</span><b>3,000 credits</b><p>No per-client billing micromanagement.</p></div>
       </div>
     </div>
 
     <div class="pp-tiers sr">
       <p><b>Scale (Up to 25 workspaces)</b> starts at <b>$499/mo</b> (or <b>$416/mo</b> billed annually with 2 months free) and includes <b>30,000 pooled credits</b>—which works out to <b>$19.96 per client workspace</b> and <b>$16.63 per 1,000 credits</b>.</p>
       <p>The base workspace package itself isn't charged as a separate "workspace fee"—instead, selecting <b>Scale (Up to 25 workspaces)</b> sets the minimum pooled credit tier to <b>30,000 credits ($499/mo)</b> and unlocks the higher-volume credit brackets:</p>
-      <div class="tt" role="table">
+      <div class="tt" role="table" id="tiers"><i class="hl" aria-hidden="true"></i>
         <div class="tr th" role="row"><span>Agency Tier Option</span><span>Included Workspaces</span><span>Pooled Monthly Credits</span><span>Monthly Price</span><span>Annual Price <i>(2 mos free)</i></span><span>Effective Cost / Workspace</span><span>Effective Cost / 1k Credits</span></div>
-        <div class="tr" role="row"><span><b>Base</b> Entry</span><span>Up to 5</span><span>10,000</span><span><b>$299/mo</b></span><span>$249/mo <i>($2,990/yr)</i></span><span>$59.80</span><span>$29.90</span></div>
-        <div class="tr" role="row"><span><b>Base</b> Mid</span><span>Up to 5</span><span>25,000</span><span><b>$449/mo</b></span><span>$374/mo <i>($4,490/yr)</i></span><span>$89.80</span><span>$17.96</span></div>
-        <div class="tr" role="row"><span><b>Base</b> High</span><span>Up to 5</span><span>50,000</span><span><b>$699/mo</b></span><span>$582/mo <i>($6,990/yr)</i></span><span>$139.80</span><span>$13.98</span></div>
-        <div class="tr sc" role="row"><span><b>Scale</b> Entry</span><span>Up to 25</span><span>30,000</span><span><b>$499/mo</b></span><span>$416/mo <i>($4,990/yr)</i></span><span>$19.96</span><span>$16.63</span></div>
-        <div class="tr sc" role="row"><span><b>Scale</b> Mid</span><span>Up to 25</span><span>60,000</span><span><b>$799/mo</b></span><span>$666/mo <i>($7,990/yr)</i></span><span>$31.96</span><span>$13.32</span></div>
-        <div class="tr sc" role="row"><span><b>Scale</b> High</span><span>Up to 25</span><span>100,000</span><span><b>$999/mo</b></span><span>$832/mo <i>($9,990/yr)</i></span><span>$39.96</span><span>$9.99</span></div>
+        <div class="tr" role="row" data-w="base" data-i="0" tabindex="0"><span><b>Base</b> Entry</span><span>Up to 5</span><span>10,000</span><span><b>$299/mo</b></span><span>$249/mo <i>($2,990/yr)</i></span><span>$59.80</span><span>$29.90</span></div>
+        <div class="tr" role="row" data-w="base" data-i="1" tabindex="0"><span><b>Base</b> Mid</span><span>Up to 5</span><span>25,000</span><span><b>$449/mo</b></span><span>$374/mo <i>($4,490/yr)</i></span><span>$89.80</span><span>$17.96</span></div>
+        <div class="tr" role="row" data-w="base" data-i="2" tabindex="0"><span><b>Base</b> High</span><span>Up to 5</span><span>50,000</span><span><b>$699/mo</b></span><span>$582/mo <i>($6,990/yr)</i></span><span>$139.80</span><span>$13.98</span></div>
+        <div class="tr sc" role="row" data-w="scale" data-i="0" tabindex="0"><span><b>Scale</b> Entry</span><span>Up to 25</span><span>30,000</span><span><b>$499/mo</b></span><span>$416/mo <i>($4,990/yr)</i></span><span>$19.96</span><span>$16.63</span></div>
+        <div class="tr sc" role="row" data-w="scale" data-i="1" tabindex="0"><span><b>Scale</b> Mid</span><span>Up to 25</span><span>60,000</span><span><b>$799/mo</b></span><span>$666/mo <i>($7,990/yr)</i></span><span>$31.96</span><span>$13.32</span></div>
+        <div class="tr sc" role="row" data-w="scale" data-i="2" tabindex="0"><span><b>Scale</b> High</span><span>Up to 25</span><span>100,000</span><span><b>$999/mo</b></span><span>$832/mo <i>($9,990/yr)</i></span><span>$39.96</span><span>$9.99</span></div>
       </div>
     </div>
   </section>
@@ -1144,7 +1220,7 @@ body.pp-page .more{top:0}
 </div></div>
 <script>
 window.QX_ICONS={"database": "<path d=\"M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64Zm-21.61,74.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z\"/>", "calculator": "<path d=\"M200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24ZM88,200a12,12,0,1,1,12-12A12,12,0,0,1,88,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,88,160Zm40,40a12,12,0,1,1,12-12A12,12,0,0,1,128,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,160Zm40,40a12,12,0,1,1,12-12A12,12,0,0,1,168,200Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,168,160Zm16-56a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8Z\"/>", "intersect": "<path d=\"M174.63,81.37a80,80,0,1,0-93.26,93.26,80,80,0,1,0,93.26-93.26ZM32,96a64,64,0,0,1,126-16A80.08,80.08,0,0,0,80.05,158,64.11,64.11,0,0,1,32,96ZM160,224A64.11,64.11,0,0,1,98,176,80.08,80.08,0,0,0,176,98,64,64,0,0,1,160,224Z\"/>", "shield-check": "<path d=\"M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z\"/>", "check-circle": "<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z\"/>", "app-window": "<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM68,96A12,12,0,1,1,80,84,12,12,0,0,1,68,96Zm40,0a12,12,0,1,1,12-12A12,12,0,0,1,108,96Z\"/>", "flow-arrow": "<path d=\"M245.66,85.66l-32,32a8,8,0,0,1-11.32-11.32L220.69,88H208c-38.67,0-46.59,19-56.62,43.08C141.05,155.88,129.33,184,80,184H79a32,32,0,1,1,0-16h1c38.67,0,46.59-19,56.62-43.08C147,100.12,158.67,72,208,72h12.69L202.34,53.66a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,245.66,85.66Z\"/>", "robot": "<path d=\"M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48ZM172,96a12,12,0,1,1-12,12A12,12,0,0,1,172,96ZM96,184H80a16,16,0,0,1,0-32H96ZM84,120a12,12,0,1,1,12-12A12,12,0,0,1,84,120Zm60,64H112V152h32Zm32,0H160V152h16a16,16,0,0,1,0,32Z\"/>", "webhooks-logo": "<path d=\"M50.15,160,89.07,92.57l-2.24-3.88a48,48,0,1,1,85.05-44.17,8.17,8.17,0,0,1-3.19,10.4,8,8,0,0,1-11.35-3.72,32,32,0,1,0-56.77,29.3.57.57,0,0,1,.08.13l13.83,23.94a8,8,0,0,1,0,8L77.86,176a16,16,0,0,1-27.71-16Zm141-40H178.81L141.86,56a16,16,0,0,0-27.71,16l34.64,60a8,8,0,0,0,6.92,4h35.63c17.89,0,32.95,14.64,32.66,32.53A32,32,0,0,1,192.31,200a8.23,8.23,0,0,0-8.28,7.33,8,8,0,0,0,8,8.67,48.05,48.05,0,0,0,48-48.93C239.49,140.79,217.48,120,191.19,120ZM208,167.23c-.4-8.61-7.82-15.23-16.43-15.23H114.81a8,8,0,0,0-6.93,4L91.72,184h0a32,32,0,1,1-53.47-35,8.2,8.2,0,0,0-.92-11,8,8,0,0,0-11.72,1.17A47.63,47.63,0,0,0,16,167.54,48,48,0,0,0,105.55,192v0l4.62-8H192A16,16,0,0,0,208,167.23Z\"/>", "address-book": "<path d=\"M160,112a24,24,0,1,1-24-24A24,24,0,0,1,160,112Zm64-72V216a16,16,0,0,1-16,16H64a16,16,0,0,1-16-16V192H32a8,8,0,0,1,0-16H48V136H32a8,8,0,0,1,0-16H48V80H32a8,8,0,0,1,0-16H48V40A16,16,0,0,1,64,24H208A16,16,0,0,1,224,40ZM190.4,163.2A67.88,67.88,0,0,0,163,141.51a40,40,0,1,0-53.94,0A67.88,67.88,0,0,0,81.6,163.2a8,8,0,1,0,12.8,9.6,52,52,0,0,1,83.2,0,8,8,0,1,0,12.8-9.6Z\"/>"};
-Object.assign(window.QX_ICONS,{"code-simple": "<path d=\"M93.31,70,28,128l65.27,58a8,8,0,1,1-10.62,12l-72-64a8,8,0,0,1,0-12l72-64A8,8,0,1,1,93.31,70Zm152,52-72-64a8,8,0,0,0-10.62,12L228,128l-65.27,58a8,8,0,1,0,10.62,12l72-64a8,8,0,0,0,0-12Z\"/>", "brackets-curly": "<path d=\"M43.18,128a29.78,29.78,0,0,1,8,10.26c4.8,9.9,4.8,22,4.8,33.74,0,24.31,1,36,24,36a8,8,0,0,1,0,16c-17.48,0-29.32-6.14-35.2-18.26-4.8-9.9-4.8-22-4.8-33.74,0-24.31-1-36-24-36a8,8,0,0,1,0-16c23,0,24-11.69,24-36,0-11.72,0-23.84,4.8-33.74C50.68,38.14,62.52,32,80,32a8,8,0,0,1,0,16C57,48,56,59.69,56,84c0,11.72,0,23.84-4.8,33.74A29.78,29.78,0,0,1,43.18,128ZM240,120c-23,0-24-11.69-24-36,0-11.72,0-23.84-4.8-33.74C205.32,38.14,193.48,32,176,32a8,8,0,0,0,0,16c23,0,24,11.69,24,36,0,11.72,0,23.84,4.8,33.74a29.78,29.78,0,0,0,8,10.26,29.78,29.78,0,0,0-8,10.26c-4.8,9.9-4.8,22-4.8,33.74,0,24.31-1,36-24,36a8,8,0,0,0,0,16c17.48,0,29.32-6.14,35.2-18.26,4.8-9.9,4.8-22,4.8-33.74,0-24.31,1-36,24-36a8,8,0,0,0,0-16Z\"/>", "x": "<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>", "check": "<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>", "sparkle": "<path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/>", "flow-arrow": "<path d=\"M245.66,74.34l-32-32a8,8,0,0,0-11.32,11.32L220.69,72H208c-49.33,0-61.05,28.12-71.38,52.92-9.38,22.51-16.92,40.59-49.48,42.84a40,40,0,1,0,.1,16c43.26-2.65,54.34-29.15,64.14-52.69C161.41,107,169.33,88,208,88h12.69l-18.35,18.34a8,8,0,0,0,11.32,11.32l32-32A8,8,0,0,0,245.66,74.34ZM48,200a24,24,0,1,1,24-24A24,24,0,0,1,48,200Z\"/>", "briefcase": "<path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z\"/>", "table": "<path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z\"/>", "terminal-window": "<path d=\"M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z\"/>", "test-tube": "<path d=\"M237.66,86.34l-60-60a8,8,0,0,0-11.32,0L37.11,155.57a44.77,44.77,0,0,0,63.32,63.32L212.32,107l22.21-7.4a8,8,0,0,0,3.13-13.25ZM89.11,207.57a28.77,28.77,0,0,1-40.68-40.68l28.8-28.8c8.47-2.9,21.75-4,39.07,5,10.6,5.54,20.18,8,28.56,8.73ZM205.47,92.41a8,8,0,0,0-3.13,1.93l-39.57,39.57c-8.47,2.9-21.75,4-39.07-5-10.6-5.54-20.18-8-28.56-8.73L172,43.31,217.19,88.5Z\"/>", "rocket-launch": "<path d=\"M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z\"/>", "function": "<path d=\"M208,40a8,8,0,0,1-8,8H170.71a24,24,0,0,0-23.62,19.71L137.59,120H184a8,8,0,0,1,0,16H134.68l-10,55.16A40,40,0,0,1,85.29,224H56a8,8,0,0,1,0-16H85.29a24,24,0,0,0,23.62-19.71l9.5-52.29H72a8,8,0,0,1,0-16h49.32l10-55.16A40,40,0,0,1,170.71,32H200A8,8,0,0,1,208,40Z\"/>", "caret-down": "<path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/>", "users-three": "<path d=\"M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z\"/>", "plugs-connected": "<path d=\"M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z\"/>", "lightning": "<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>", "git-branch": "<path d=\"M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z\"/>", "clock": "<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/>", "currency-dollar": "<path d=\"M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z\"/>", "buildings": "<path d=\"M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z\"/>"});
+Object.assign(window.QX_ICONS,{"code-simple": "<path d=\"M93.31,70,28,128l65.27,58a8,8,0,1,1-10.62,12l-72-64a8,8,0,0,1,0-12l72-64A8,8,0,1,1,93.31,70Zm152,52-72-64a8,8,0,0,0-10.62,12L228,128l-65.27,58a8,8,0,1,0,10.62,12l72-64a8,8,0,0,0,0-12Z\"/>", "brackets-curly": "<path d=\"M43.18,128a29.78,29.78,0,0,1,8,10.26c4.8,9.9,4.8,22,4.8,33.74,0,24.31,1,36,24,36a8,8,0,0,1,0,16c-17.48,0-29.32-6.14-35.2-18.26-4.8-9.9-4.8-22-4.8-33.74,0-24.31-1-36-24-36a8,8,0,0,1,0-16c23,0,24-11.69,24-36,0-11.72,0-23.84,4.8-33.74C50.68,38.14,62.52,32,80,32a8,8,0,0,1,0,16C57,48,56,59.69,56,84c0,11.72,0,23.84-4.8,33.74A29.78,29.78,0,0,1,43.18,128ZM240,120c-23,0-24-11.69-24-36,0-11.72,0-23.84-4.8-33.74C205.32,38.14,193.48,32,176,32a8,8,0,0,0,0,16c23,0,24,11.69,24,36,0,11.72,0,23.84,4.8,33.74a29.78,29.78,0,0,0,8,10.26,29.78,29.78,0,0,0-8,10.26c-4.8,9.9-4.8,22-4.8,33.74,0,24.31-1,36-24,36a8,8,0,0,0,0,16c17.48,0,29.32-6.14,35.2-18.26,4.8-9.9,4.8-22,4.8-33.74,0-24.31,1-36,24-36a8,8,0,0,0,0-16Z\"/>", "x": "<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>", "check": "<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>", "sparkle": "<path d=\"M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z\"/>", "flow-arrow": "<path d=\"M245.66,74.34l-32-32a8,8,0,0,0-11.32,11.32L220.69,72H208c-49.33,0-61.05,28.12-71.38,52.92-9.38,22.51-16.92,40.59-49.48,42.84a40,40,0,1,0,.1,16c43.26-2.65,54.34-29.15,64.14-52.69C161.41,107,169.33,88,208,88h12.69l-18.35,18.34a8,8,0,0,0,11.32,11.32l32-32A8,8,0,0,0,245.66,74.34ZM48,200a24,24,0,1,1,24-24A24,24,0,0,1,48,200Z\"/>", "briefcase": "<path d=\"M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z\"/>", "table": "<path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z\"/>", "terminal-window": "<path d=\"M128,128a8,8,0,0,1-3,6.25l-40,32a8,8,0,1,1-10-12.5L107.19,128,75,102.25a8,8,0,1,1,10-12.5l40,32A8,8,0,0,1,128,128Zm48,24H136a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm56-96V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z\"/>", "test-tube": "<path d=\"M237.66,86.34l-60-60a8,8,0,0,0-11.32,0L37.11,155.57a44.77,44.77,0,0,0,63.32,63.32L212.32,107l22.21-7.4a8,8,0,0,0,3.13-13.25ZM89.11,207.57a28.77,28.77,0,0,1-40.68-40.68l28.8-28.8c8.47-2.9,21.75-4,39.07,5,10.6,5.54,20.18,8,28.56,8.73ZM205.47,92.41a8,8,0,0,0-3.13,1.93l-39.57,39.57c-8.47,2.9-21.75,4-39.07-5-10.6-5.54-20.18-8-28.56-8.73L172,43.31,217.19,88.5Z\"/>", "rocket-launch": "<path d=\"M223.85,47.12a16,16,0,0,0-15-15c-12.58-.75-44.73.4-71.41,27.07L132.69,64H74.36A15.91,15.91,0,0,0,63,68.68L28.7,103a16,16,0,0,0,9.07,27.16l38.47,5.37,44.21,44.21,5.37,38.49a15.94,15.94,0,0,0,10.78,12.92,16.11,16.11,0,0,0,5.1.83A15.91,15.91,0,0,0,153,227.3L187.32,193A15.91,15.91,0,0,0,192,181.64V123.31l4.77-4.77C223.45,91.86,224.6,59.71,223.85,47.12ZM74.36,80h42.33L77.16,119.52,40,114.34Zm74.41-9.45a76.65,76.65,0,0,1,59.11-22.47,76.46,76.46,0,0,1-22.42,59.16L128,164.68,91.32,128ZM176,181.64,141.67,216l-5.19-37.17L176,139.31Zm-74.16,9.5C97.34,201,82.29,224,40,224a8,8,0,0,1-8-8c0-42.29,23-57.34,32.86-61.85a8,8,0,0,1,6.64,14.56c-6.43,2.93-20.62,12.36-23.12,38.91,26.55-2.5,36-16.69,38.91-23.12a8,8,0,1,1,14.56,6.64Z\"/>", "function": "<path d=\"M208,40a8,8,0,0,1-8,8H170.71a24,24,0,0,0-23.62,19.71L137.59,120H184a8,8,0,0,1,0,16H134.68l-10,55.16A40,40,0,0,1,85.29,224H56a8,8,0,0,1,0-16H85.29a24,24,0,0,0,23.62-19.71l9.5-52.29H72a8,8,0,0,1,0-16h49.32l10-55.16A40,40,0,0,1,170.71,32H200A8,8,0,0,1,208,40Z\"/>", "caret-down": "<path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/>", "users-three": "<path d=\"M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z\"/>", "plugs-connected": "<path d=\"M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z\"/>", "lightning": "<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>", "git-branch": "<path d=\"M232,64a32,32,0,1,0-40,31v17a8,8,0,0,1-8,8H96a23.84,23.84,0,0,0-8,1.38V95a32,32,0,1,0-16,0v66a32,32,0,1,0,16,0V144a8,8,0,0,1,8-8h88a24,24,0,0,0,24-24V95A32.06,32.06,0,0,0,232,64ZM64,64A16,16,0,1,1,80,80,16,16,0,0,1,64,64ZM96,192a16,16,0,1,1-16-16A16,16,0,0,1,96,192ZM200,80a16,16,0,1,1,16-16A16,16,0,0,1,200,80Z\"/>", "clock": "<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/>", "currency-dollar": "<path d=\"M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z\"/>", "buildings": "<path d=\"M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z\"/>", "coins": "<path d=\"M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z\"/>", "arrows-clockwise": "<path d=\"M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z\"/>", "bell": "<path d=\"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z\"/>", "tree-structure": "<path d=\"M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z\"/>", "lock-simple": "<path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z\"/>"});
 const IC=window.QX_ICONS;
 const I=(k,cls='')=>`<svg class="${cls}" viewBox="0 0 256 256">${IC[k]}</svg>`;
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1418,7 +1494,7 @@ function buildGlass(){
   const logo=navEl.querySelector('.logo'),login=navEl.querySelector('.login'),btn=navEl.querySelector('.btn');
   GW=Math.round(22+(logo.naturalWidth/logo.naturalHeight||829/208)*22+60+login.offsetWidth+8+btn.offsetWidth+9);
   navwrap.style.setProperty('--ml',((1440-GW)/2)+'px');
-  const NS='http://www.w3.org/2000/svg',defs=document.getElementById('lgdefs');defs.innerHTML='';
+  const NS='http://www.w3.org/2000/svg',defs=document.getElementById('lgdefs');{const o=document.getElementById('lg');if(o)o.remove()}
   const f=document.createElementNS(NS,'filter'),A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);return e};
   A(f,{id:'lg',x:0,y:0,width:GW,height:GH,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
   const add=(tag,o)=>f.appendChild(A(document.createElementNS(NS,tag),o));
@@ -1839,45 +1915,113 @@ document.querySelectorAll('#community,.res2').forEach(sk=>{const sh=sk.querySele
 /* arriving from another page with a #section: go there once the page has its size */
 if(location.hash&&location.hash.length>1){const h=location.hash;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{if(document.querySelector(h))goTo(h)},350))}
 
-/* ---------- pricing page: dropdowns that set the price, the agency configurator, the pool diagram ---------- */
+/* ---------- pricing page: liquid pills, glass, cards that catch the light, prices that count ---------- */
 if(document.getElementById('ppGrid')){
   const AG={base:[[10000,299,249],[25000,449,374],[50000,699,582]],scale:[[30000,499,416],[60000,799,666],[100000,999,832]]};
   const n=v=>v.toLocaleString('en-US');
-  // the price counts to its new value
+  const $=id=>document.getElementById(id);
+
+  /* liquid glass: a lens map sized to the element, refracting what is under it (same recipe as the nav capsule and the ROI knob) */
+  function makeGlass(id,el){let maps=[],key='',s=0,t=0,raf=0;
+    const build=()=>{const W=Math.round(el.offsetWidth),H=Math.round(el.offsetHeight);if(!W||!H)return;
+      if(key===W+'x'+H&&document.getElementById(id))return;key=W+'x'+H;const old=document.getElementById(id);if(old)old.remove();
+      const R=Math.min(H/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)||H/2),cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
+      const x=cv.getContext('2d'),im=x.createImageData(W*2,H*2),d=im.data,B=Math.min(12,H*.4),RIM=8,MAX=16,Z=.1;
+      for(let j=0;j<H*2;j++)for(let i=0;i<W*2;i++){const px=(i+.5)/2,py=(j+.5)/2,qx=Math.min(Math.max(px,R),W-R),qy=Math.min(Math.max(py,R),H-R),vx=px-qx,vy=py-qy,dist=Math.hypot(vx,vy),inn=R-dist;
+        let nx=0,ny=0;if(dist>1e-4){nx=vx/dist;ny=vy/dist}
+        // distance to the nearest edge decides the bevel, so a wide pill bends at all four sides
+        const edge=Math.min(px,W-px,py,H-py),u=Math.min(1,Math.max(0,1-(dist>1e-4?inn:edge)/B)),m=RIM*(1-Math.sqrt(Math.max(0,1-u*u)));
+        if(dist<=1e-4){const ex=Math.min(px,W-px),ey=Math.min(py,H-py);if(ex<ey){nx=px<W/2?-1:1}else{ny=py<H/2?-1:1}}
+        let dx=-nx*m-(px-W/2)*Z*.25,dy=-ny*m-(py-H/2)*Z*1.4;dx=Math.max(-1,Math.min(1,dx/MAX));dy=Math.max(-1,Math.min(1,dy/MAX));
+        const q=(j*W*2+i)*4;d[q]=Math.round(128+127*dx);d[q+1]=Math.round(128+127*dy);d[q+2]=128;d[q+3]=255}
+      x.putImageData(im,0,0);
+      const NS='http://www.w3.org/2000/svg',f=document.createElementNS(NS,'filter'),A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k]);return e},add=(tg,o)=>f.appendChild(A(document.createElementNS(NS,tg),o));
+      A(f,{id,x:0,y:0,width:W,height:H,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
+      add('feImage',{href:cv.toDataURL(),x:0,y:0,width:W,height:H,preserveAspectRatio:'none',result:'map'});maps=[];
+      [['R','1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],['G','0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],['B','0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']].forEach(([ch,mx])=>{
+        maps.push(add('feDisplacementMap',{in:'SourceGraphic',in2:'map',scale:0,xChannelSelector:'R',yChannelSelector:'G',result:'d'+ch}));add('feColorMatrix',{in:'d'+ch,type:'matrix',values:mx,result:'c'+ch})});
+      add('feComposite',{in:'cR',in2:'cG',operator:'arithmetic',k2:1,k3:1,result:'rg'});add('feComposite',{in:'rg',in2:'cB',operator:'arithmetic',k2:1,k3:1,result:'rgb'});
+      add('feColorMatrix',{in:'rgb',type:'saturate',values:1.35});document.getElementById('lgdefs').appendChild(f);
+      el.style.backdropFilter='none';el.offsetWidth;el.style.backdropFilter=''};
+    const tick=()=>{s+=(t-s)*.16;const v=Math.abs(t-s)<.05?t:s;maps.forEach((m,i)=>m.setAttribute('scale',(v*[1,.94,.88][i]).toFixed(2)));raf=v===t?0:requestAnimationFrame(tick)};
+    return{to(v){build();t=v;if(!raf)raf=requestAnimationFrame(tick)}}}
+
+  /* cards catch the light where the pointer is: a soft glow inside and a lit rim */
+  document.querySelectorAll('.pc,.crc,.adc,.pp-ent').forEach(c=>{c.classList.add('cardfx');
+    const sh=document.createElement('i');sh.className='sheen';const sp=document.createElement('i');sp.className='spot';c.prepend(sh,sp);
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--gx',((e.clientX-r.left)/scale).toFixed(1)+'px');c.style.setProperty('--gy',((e.clientY-r.top)/scale).toFixed(1)+'px');c.style.setProperty('--go',1)});
+    c.addEventListener('pointerleave',()=>c.style.setProperty('--go',0))});
+
+  /* launch offer: the pill rests on today's price and follows the pointer along the ladder */
+  {const ol=$('poS'),tp=ol.querySelector('.tp'),ls=[...ol.querySelectorAll('li')];
+    const to=(li,inst)=>{ls.forEach(x=>x.classList.toggle('on',x===li));slidePill(tp,ol,li,inst)};
+    ls.forEach(li=>li.addEventListener('pointerenter',()=>to(li)));ol.addEventListener('pointerleave',()=>to(ls[0]));
+    to(ls[0],true);addEventListener('resize',()=>to(ol.querySelector('li.on')||ls[0],true))}
+
+  /* the price counts to its new value */
   const setPrice=(card,v)=>{const el=card.querySelector('.pr'),from=+el.dataset.v||0;el.dataset.v=v;cancelAnimationFrame(el._r);
     if(REDUCED||from===v){el.textContent='$'+n(v);return}
     el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
-    const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/480),e=1-Math.pow(1-k,3);el.textContent='$'+n(Math.round(from+(v-from)*e));if(k<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)};
-  // one dropdown: button + glass list; mouse and keyboard
-  const open=dd=>{document.querySelectorAll('.dd.open').forEach(x=>x!==dd&&x.classList.remove('open'));dd.classList.add('open');dd.querySelector('.dd-b').setAttribute('aria-expanded','true')};
+    const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/520),e=1-Math.pow(1-k,3);el.textContent='$'+n(Math.round(from+(v-from)*e));if(k<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)};
+
+  /* dropdowns: a glass menu with a liquid pill under the option you point at */
+  const open=dd=>{document.querySelectorAll('.dd.open').forEach(x=>x!==dd&&close(x));dd.classList.add('open');dd.querySelector('.dd-b').setAttribute('aria-expanded','true');dd._rest(true)};
   const close=dd=>{dd.classList.remove('open');dd.querySelector('.dd-b').setAttribute('aria-expanded','false');dd.querySelectorAll('.kb').forEach(x=>x.classList.remove('kb'))};
   function wire(dd,onPick){const b=dd.querySelector('.dd-b'),m=dd.querySelector('.dd-m');
-    const pick=(li,quiet)=>{m.querySelectorAll('li').forEach(x=>x.setAttribute('aria-selected',x===li));b.querySelector('span').textContent=li.firstChild.textContent.trim();if(!quiet)onPick(li)};
-    dd._pick=pick;
+    const items=()=>[...m.querySelectorAll('li')];
+    const hl=()=>{let h=m.querySelector('.hl');if(!h){h=document.createElement('i');h.className='hl';h.setAttribute('aria-hidden','true');m.prepend(h)}return h};
+    const glide=(li,inst)=>{const h=hl();if(!li){h.classList.remove('on');return}h.classList.add('on');slideV(h,li.offsetTop,m.clientHeight-li.offsetTop-li.offsetHeight,inst)};
+    dd._rest=inst=>glide(m.querySelector('li[aria-selected=true]'),inst);
+    const pick=(li,quiet)=>{items().forEach(x=>x.setAttribute('aria-selected',x===li));b.querySelector('span').textContent=li.firstChild.textContent.trim();if(!quiet)onPick(li)};
+    dd._pick=pick;dd._items=items;
     b.addEventListener('click',e=>{e.stopPropagation();dd.classList.contains('open')?close(dd):open(dd)});
     m.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;e.stopPropagation();pick(li);close(dd);b.focus({preventScroll:true})});
-    b.addEventListener('keydown',e=>{const ls=[...m.querySelectorAll('li')];let k=ls.findIndex(x=>x.classList.contains('kb'));if(k<0)k=ls.findIndex(x=>x.getAttribute('aria-selected')==='true');
-      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!dd.classList.contains('open'))open(dd);ls.forEach(x=>x.classList.remove('kb'));ls[(k+(e.key==='ArrowDown'?1:-1)+ls.length)%ls.length].classList.add('kb')}
+    m.addEventListener('pointerover',e=>{const li=e.target.closest('li');if(li)glide(li)});
+    m.addEventListener('pointerleave',()=>dd._rest());
+    b.addEventListener('keydown',e=>{const ls=items();let k=ls.findIndex(x=>x.classList.contains('kb'));if(k<0)k=ls.findIndex(x=>x.getAttribute('aria-selected')==='true');
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!dd.classList.contains('open'))open(dd);ls.forEach(x=>x.classList.remove('kb'));const nx=ls[(k+(e.key==='ArrowDown'?1:-1)+ls.length)%ls.length];nx.classList.add('kb');glide(nx)}
       else if((e.key==='Enter'||e.key===' ')&&dd.classList.contains('open')){e.preventDefault();const li=m.querySelector('.kb')||ls[k];if(li)pick(li);close(dd)}
-      else if(e.key==='Escape')close(dd)});
+      else if(e.key==='Escape'||e.key==='Tab')close(dd)});
     pick(m.querySelector('li'),true)}
   document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(close));
-  // Starter and Pro: credits set the price
   document.querySelectorAll('.pc[data-plan="starter"] .dd,.pc[data-plan="pro"] .dd').forEach(dd=>{const card=dd.closest('.pc');wire(dd,li=>setPrice(card,+li.dataset.v))});
-  // Agency: workspaces pick the credit brackets, credits set the price
-  {const card=document.querySelector('.pc[data-plan="agency"]'),ws=card.querySelector('.dd[data-k="ws"]'),pool=card.querySelector('.dd[data-k="pool"]'),
-     m=pool.querySelector('.dd-m'),yr=document.getElementById('agYr'),from=card.querySelector('.from');let first=true;
-    const showYr=a=>{yr.innerHTML=`or <b>$${n(a)}/mo</b> billed annually with 2 months free`};
-    const fill=k=>{m.replaceChildren(...AG[k].map(([c,p,a])=>{const li=document.createElement('li');li.dataset.v=p;li.dataset.a=a;li.append(n(c)+' credits');const em=document.createElement('em');em.textContent='$'+n(p)+'/mo';li.append(em);return li}))};
-    const pickPool=li=>{setPrice(card,+li.dataset.v);showYr(+li.dataset.a);from.classList.toggle('gone',li.dataset.v!=='299')};
-    wire(ws,li=>{fill(li.dataset.v);pool._pick(m.querySelector('li'),true);first=false;pickPool(m.querySelector('li'))});
-    fill('base');wire(pool,pickPool);showYr(249)}
-  // light follows the pointer on the blue glass
-  document.querySelectorAll('.pp-offer,.pc.pro').forEach(el=>{const sh=el.querySelector('.sheen');
-    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();sh.style.setProperty('--gx',((e.clientX-r.left)/r.width*100)+'%');sh.style.setProperty('--gy',((e.clientY-r.top)/r.height*100)+'%');sh.style.setProperty('--go',1)});
-    el.addEventListener('pointerleave',()=>sh.style.setProperty('--go',0))});
-  // the pool bars fill when the diagram comes into view
-  {const p=document.getElementById('pool');if(REDUCED)p.classList.add('in');else new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){p.classList.add('in');o.disconnect()}},{threshold:.3}).observe(p)}
+
+  /* agency: one state for the switch, the credits menu, the price, the yearly line and the tiers table */
+  {const card=document.querySelector('.pc[data-plan="agency"]'),seg=$('agWs'),tp=seg.querySelector('.tp'),bs=[...seg.querySelectorAll('button')],
+     pool=card.querySelector('.dd[data-k="pool"]'),m=pool.querySelector('.dd-m'),from=card.querySelector('.from'),
+     tt=$('tiers'),thl=tt.querySelector('.hl'),rows=[...tt.querySelectorAll('.tr[data-w]')],glass=makeGlass('lgSeg',tp);
+    const S={w:'base',i:0};let gT=0;
+    const fill=w=>{m.replaceChildren(...AG[w].map(([c,p,a])=>{const li=document.createElement('li');li.dataset.v=p;li.dataset.a=a;li.append(n(c)+' credits');const em=document.createElement('em');em.textContent='$'+n(p)+'/mo';li.append(em);return li}))};
+    const rowFor=()=>rows.find(r=>r.dataset.w===S.w&&+r.dataset.i===S.i);
+    const glideRow=(r,inst)=>{thl.classList.add('on');slideV(thl,r.offsetTop,tt.clientHeight-r.offsetTop-r.offsetHeight,inst)};
+    const restRow=inst=>{const r=rowFor();rows.forEach(x=>x.classList.toggle('on',x===r));glideRow(r,inst)};
+    const segTo=(w,inst)=>{const b=bs.find(x=>x.dataset.v===w);bs.forEach(x=>{x.setAttribute('aria-selected',x===b);x.tabIndex=x===b?0:-1});
+      if(inst||REDUCED){slidePill(tp,seg,b,true);return}
+      // the pill turns to glass, bends the labels as it travels, then settles back to white
+      tp.classList.add('lq');glass.to(30);slidePill(tp,seg,b);clearTimeout(gT);gT=setTimeout(()=>{glass.to(0);setTimeout(()=>tp.classList.remove('lq'),260)},640)};
+    const apply=(w,i,quiet)=>{const wsChanged=w!==S.w;S.w=w;S.i=i;
+      if(wsChanged){segTo(w);fill(w)}
+      const li=m.querySelectorAll('li')[i];pool._pick(li,true);pool._rest(true);
+      const p=AG[w][i][1];
+      if(!quiet)setPrice(card,p);
+      from.classList.toggle('gone',!(w==='base'&&i===0));
+      restRow(quiet)};
+    fill('base');wire(pool,li=>apply(S.w,[...m.querySelectorAll('li')].indexOf(li)));
+    bs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v!==S.w)apply(b.dataset.v,0)}));
+    seg.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const w=S.w==='base'?'scale':'base';apply(w,0);bs.find(x=>x.dataset.v===w).focus()});
+    rows.forEach(r=>{r.addEventListener('pointerenter',()=>glideRow(r));
+      const choose=()=>apply(r.dataset.w,+r.dataset.i);r.addEventListener('click',choose);
+      r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});r.addEventListener('focus',()=>glideRow(r))});
+    tt.addEventListener('pointerleave',()=>restRow());
+    segTo('base',true);apply('base',0,true);
+    const re=()=>{segTo(S.w,true);restRow(true)};addEventListener('resize',re);(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(re,60))}
+
+  /* the pool diagram: pointing at a workspace lights its slice of the pool and its wire */
+  {const p=$('pool'),bar=[...$('plBar').children],wires=[...$('plW').children];
+    if(REDUCED)p.classList.add('in');else new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){p.classList.add('in');o.disconnect()}},{threshold:.3}).observe(p);
+    p.querySelectorAll('.pws').forEach(w=>{const k=+w.dataset.k,c=getComputedStyle(w).getPropertyValue('--c').trim()||'#94A3B8';
+      w.addEventListener('pointerenter',()=>{p.classList.add('focus');bar.forEach((b,i)=>b.classList.toggle('hot',i===k));wires.forEach((x,i)=>{x.classList.toggle('hot',i===k);x.style.setProperty('--hc',c)})});
+      w.addEventListener('pointerleave',()=>{p.classList.remove('focus');bar.forEach(b=>b.classList.remove('hot'));wires.forEach(x=>x.classList.remove('hot'))})})}
 }
 
 function fit(){scale=Math.min(1,innerWidth/1440);const H=more.offsetTop+more.offsetHeight;document.getElementById('page').style.height=H+'px';
