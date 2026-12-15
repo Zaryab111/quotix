@@ -1661,7 +1661,7 @@ const more=document.getElementById('more');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   els.forEach(e=>io.observe(e))})();
 // in-page links: nav, buttons, footer
-const goTo=sel=>{if(sel==='#top'){scrollTo({top:0,behavior:REDUCED?'auto':'smooth'});return}if(/^(https?:|\.?\/|[a-z]+\.html)/.test(sel)){location.href=sel;return}const t=document.querySelector(sel);if(!t){location.href='./'+sel;return}const y=t.getBoundingClientRect().top+scrollY-(sel==='#beta-access'||sel==='#community'?40:24)*scale;
+const goTo=sel=>{if(sel==='#top'){scrollTo({top:0,behavior:REDUCED?'auto':'smooth'});return}if(/^(https?:|\.?\/|[a-z]+\.html)/.test(sel)){const local=location.protocol==='file:'||/^(127\.|localhost)/.test(location.hostname);if(!local)sel=sel.replace(/^([a-z]+)\.html$/,'/$1').replace(/^\.\/$/,'/');location.href=sel;return}const t=document.querySelector(sel);if(!t){location.href='./'+sel;return}const y=t.getBoundingClientRect().top+scrollY-(sel==='#beta-access'||sel==='#community'?40:24)*scale;
   scrollTo({top:Math.max(0,y),behavior:REDUCED?'auto':'smooth'})};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();goTo(a.dataset.go)}});
 {const NAV={'How It Works':'#how','Live Sandbox':'#sandbox','Pricing':'pricing.html','Docs':'https://docs.quotix.ai/','Skool Community':'#community'};
