@@ -794,12 +794,12 @@ body.pp-page .more{top:0}
 
 /* ---------- launch offer: an iPhone-style liquid glass panel over a Quotix-blue backdrop ---------- */
 .pp-offer{position:relative;margin-top:44px;padding:22px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -46px rgba(29,78,216,.75)}
-.of-wall{position:absolute;inset:0;background:linear-gradient(125deg,#1C3FAA 0%,#2563EB 42%,#3B82F6 72%,#5B9BFF 100%)}
+.of-wall{position:absolute;inset:0;background:linear-gradient(125deg,#17369A 0%,#1E4FD8 45%,#2563EB 75%,#2F6BEF 100%)}
 .of-wall::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.045) 52px 53.5px)}
 .of-dots{position:absolute;inset:-24px;background:radial-gradient(circle,rgba(255,255,255,.2) .9px,rgba(255,255,255,0) 1.5px) 0 0/16px 16px;-webkit-mask:radial-gradient(120% 140% at 50% 50%,#000 30%,rgba(0,0,0,.35) 75%);mask:radial-gradient(120% 140% at 50% 50%,#000 30%,rgba(0,0,0,.35) 75%);}
 .of-wall>i[class^=of-b]{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform}
-.of-b1{left:-60px;top:-90px;width:380px;height:260px;background:#22D3EE;opacity:.55;animation:ofd1 16s ease-in-out infinite alternate}
-.of-b2{right:-40px;bottom:-120px;width:420px;height:280px;background:#A78BFA;opacity:.55;animation:ofd2 19s ease-in-out infinite alternate}
+.of-b1{left:-60px;top:-90px;width:380px;height:260px;background:#22D3EE;opacity:.32;animation:ofd1 16s ease-in-out infinite alternate}
+.of-b2{right:-40px;bottom:-120px;width:420px;height:280px;background:#8B7CF6;opacity:.34;animation:ofd2 19s ease-in-out infinite alternate}
 @keyframes ofd1{to{transform:translate(120px,40px) scale(1.15)}}
 @keyframes ofd2{to{transform:translate(-160px,-30px) scale(.9)}}
 .of-glass{position:relative;z-index:1;display:grid;grid-template-columns:270px 1fr;align-items:center;gap:22px;padding:18px 18px 18px 30px;border-radius:22px;color:#fff}
@@ -814,17 +814,19 @@ body.pp-page .more{top:0}
 .po-k i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);animation:pok 2.4s var(--soft) infinite}
 @keyframes pok{50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
 .of-h b{display:block;margin-top:10px;font-size:22px;line-height:28px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 1px 12px rgba(10,30,100,.25)}
-.po-s{position:relative;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:17px;background:rgba(8,30,110,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 3px rgba(8,25,80,.18)}
-.po-s .lens{position:absolute;top:6px;bottom:6px;left:6px;z-index:0;border-radius:12px;pointer-events:none;background:rgba(255,255,255,.2);
+.po-s{position:relative;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:17px;background:rgba(8,26,96,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 3px rgba(8,25,80,.18)}
+.po-s .lens{position:absolute;top:6px;bottom:6px;left:6px;z-index:0;border-radius:12px;pointer-events:none;background:rgba(255,255,255,.06);
   box-shadow:0 10px 22px -12px rgba(8,25,80,.55),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 16px rgba(255,255,255,.14);transition:background-color .3s var(--soft)}
 .po-s .lens::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
   background:linear-gradient(105deg,#fff,rgba(255,255,255,.2) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.28) 78%,#fff);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.po-s .lens.rq{-webkit-backdrop-filter:url(#lgLensR);backdrop-filter:url(#lgLensR)}
 .po-s .lens.lq{z-index:2;background-color:rgba(255,255,255,.06);-webkit-backdrop-filter:url(#lgLens);backdrop-filter:url(#lgLens)}
 .po-s li{position:relative;z-index:1;padding:14px 18px 15px;cursor:default}
-.po-s b{display:block;font-size:13px;line-height:20px;font-weight:650;color:rgba(255,255,255,.82)}
+.po-s b{display:block;font-size:13px;line-height:20px;font-weight:650;color:rgba(255,255,255,.9)}
+.po-s b,.po-s strong,.po-s p{text-shadow:0 1px 10px rgba(8,24,90,.28)}
 .po-s strong{display:block;margin-top:2px;font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.03em;color:#fff}
-.po-s p{font-size:13px;line-height:19px;color:rgba(255,255,255,.78)}
+.po-s p{font-size:13px;line-height:19px;color:rgba(255,255,255,.86)}
 .po-s p.po-l{margin-top:8px;font-size:15px;line-height:22px;font-weight:650;color:#fff}
 
 /* ---------- plan cards (calm, one style; the popular one gets a blue outline) ---------- */
@@ -2012,7 +2014,9 @@ if(document.getElementById('ppGrid')){
      a glass lens rests on today's price and, while it travels, bends the prices it passes over */
   {const of=$('offer'),gl=of.querySelector('.lgl'),
      ol=$('poS'),lens=ol.querySelector('.lens'),ls=[...ol.querySelectorAll('li')];
-    const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1.55}),lg=makeGlass('lgLens',lens,{k:2,B:22,RIM:14,MAX:22,Z:.04,sat:1.3,obb:true});
+    const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1.55}),lg=makeGlass('lgLens',lens,{k:2,B:22,RIM:14,MAX:22,Z:.04,sat:1.3,obb:true}),
+      lr=makeGlass('lgLensR',lens,{k:2,B:9,RIM:8,MAX:10,Z:0,sat:1.2,obb:true});
+    const restGlass=()=>{if(lr.build()){lens.classList.add('rq');lr.to(14,true)}};
     const glassOn=()=>{if(pg.build()){gl.classList.add('on');pg.to(46,true)}};ready(glassOn);addEventListener('resize',()=>{glassOn();to(ol.querySelector('li.on'),true)});
     let gT=0;
     const mv=liquid(lens,{ax:'x',c0:6,cq:16,cmin:2,lo:6,hi:()=>ol.clientWidth-6,k1:600,k2:300,z1:.65,z2:.72,
@@ -2021,7 +2025,7 @@ if(document.getElementById('ppGrid')){
     const to=(li,inst)=>{if(!li)return;const was=ol.querySelector('li.on');ls.forEach(x=>x.classList.toggle('on',x===li));
       if(was===li&&!inst)return;mv.to(li.offsetLeft,li.offsetLeft+li.offsetWidth,inst)};
     ls.forEach(li=>li.addEventListener('pointerenter',()=>to(li)));ol.addEventListener('pointerleave',()=>to(ls[0]));
-    to(ls[0],true);ready(()=>to(ol.querySelector('li.on'),true))}
+    to(ls[0],true);ready(()=>{to(ol.querySelector('li.on'),true);restGlass()})}
 
   /* the price counts to its new value */
   const setPrice=(card,v)=>{const el=card.querySelector('.pr'),from=+el.dataset.v||0;el.dataset.v=v;cancelAnimationFrame(el._r);
