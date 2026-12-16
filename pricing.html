@@ -795,8 +795,8 @@ body.pp-page .more{top:0}
 /* ---------- launch offer: an iPhone-style liquid glass panel over a Quotix-blue backdrop ---------- */
 .pp-offer{position:relative;margin-top:44px;padding:22px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -46px rgba(29,78,216,.75)}
 .of-wall{position:absolute;inset:0;background:linear-gradient(125deg,#1C3FAA 0%,#2563EB 42%,#3B82F6 72%,#5B9BFF 100%)}
-.of-wall::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 46px,rgba(255,255,255,.07) 46px 48px)}
-.of-dots{position:absolute;inset:-24px;background:radial-gradient(circle,rgba(255,255,255,.42) 1.3px,transparent 1.7px) 0 0/18px 18px;transform:translate(var(--px,0px),var(--py,0px));transition:transform .9s var(--out)}
+.of-wall::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.045) 52px 53.5px)}
+.of-dots{position:absolute;inset:-24px;background:radial-gradient(circle,rgba(255,255,255,.2) .9px,rgba(255,255,255,0) 1.5px) 0 0/16px 16px;-webkit-mask:radial-gradient(120% 140% at 50% 50%,#000 30%,rgba(0,0,0,.35) 75%);mask:radial-gradient(120% 140% at 50% 50%,#000 30%,rgba(0,0,0,.35) 75%);transform:translate(var(--px,0px),var(--py,0px));transition:transform .9s var(--out)}
 .of-wall>i[class^=of-b]{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform}
 .of-b1{left:-60px;top:-90px;width:380px;height:260px;background:#22D3EE;opacity:.55;animation:ofd1 16s ease-in-out infinite alternate}
 .of-b2{right:-40px;bottom:-120px;width:420px;height:280px;background:#A78BFA;opacity:.55;animation:ofd2 19s ease-in-out infinite alternate}
@@ -818,7 +818,7 @@ body.pp-page .more{top:0}
 @keyframes pok{50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
 .of-h b{display:block;margin-top:10px;font-size:22px;line-height:28px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 1px 12px rgba(10,30,100,.25)}
 .po-s{position:relative;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:6px;border-radius:17px;background:rgba(8,30,110,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 3px rgba(8,25,80,.18)}
-.po-s .lens{position:absolute;top:6px;bottom:6px;z-index:0;border-radius:12px;pointer-events:none;background:rgba(255,255,255,.2);
+.po-s .lens{position:absolute;top:6px;bottom:6px;left:6px;z-index:0;border-radius:12px;pointer-events:none;background:rgba(255,255,255,.2);
   box-shadow:0 10px 22px -12px rgba(8,25,80,.55),inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 16px rgba(255,255,255,.14);transition:background-color .3s var(--soft)}
 .po-s .lens::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
   background:linear-gradient(105deg,#fff,rgba(255,255,255,.2) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.28) 78%,#fff);
@@ -875,7 +875,7 @@ body.pp-page .more{top:0}
 .dd.lk .dd-b span{color:var(--sub)}
 .dd.lk .dd-b svg{width:15px;height:15px;fill:var(--mute)}
 .dd-m{position:absolute;left:-4px;right:-4px;top:calc(100% + 8px);z-index:30;list-style:none;padding:6px;border-radius:16px;
-  background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+  background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
   box-shadow:0 0 0 .5px rgba(16,24,40,.10),0 28px 56px -20px rgba(16,24,40,.42),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.5);
   opacity:0;transform:translateY(-8px) scale(.97);transform-origin:50% 0;pointer-events:none;transition:opacity .22s var(--soft),transform .5s var(--out)}
 .dd-m.lgx{-webkit-backdrop-filter:var(--lgf);backdrop-filter:var(--lgf)}
@@ -883,64 +883,100 @@ body.pp-page .more{top:0}
   background:linear-gradient(105deg,#fff,rgba(255,255,255,.25) 25%,rgba(255,255,255,0) 50%,rgba(255,255,255,.3) 78%,#fff);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .dd.open .dd-m{opacity:1;transform:none;pointer-events:auto}
-.dd-m .hl{position:absolute;left:6px;right:6px;border-radius:10px;background:rgba(37,99,235,.10);box-shadow:inset 0 0 0 1px rgba(37,99,235,.12),inset 0 1px 0 rgba(255,255,255,.6);opacity:0;pointer-events:none}
+.dd-m .hl{position:absolute;z-index:2;left:6px;right:6px;top:6px;height:42px;border-radius:11px;pointer-events:none;opacity:0;transition:opacity .2s var(--soft);
+  background:rgba(37,99,235,.07);box-shadow:inset 0 0 0 1px rgba(37,99,235,.16),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.55),0 8px 16px -10px rgba(37,99,235,.45)}
+.dd-m .hl.lq{-webkit-backdrop-filter:var(--hlf);backdrop-filter:var(--hlf)}
+.dd-m .hl::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(100deg,#fff,rgba(255,255,255,.2) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35) 85%,#fff);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .dd-m .hl.on{opacity:1}
-.dd-m li{position:relative;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer;transition:color .25s var(--soft)}
+.dd-m li{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer;transition:color .25s var(--soft)}
 .dd-m li em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
 .dd-m li.kb,.dd-m li:hover,.dd-m li[aria-selected=true]{color:var(--blue)}
 .dd-m li[aria-selected=true]::after{content:'';width:14px;height:14px;margin-right:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%232563EB' d='M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") center/12px no-repeat}
 .pc-c:has(.dd.open),.pc:has(.dd.open){z-index:6}
 
-/* ---------- how credits work: one panel, two halves, safeguards along the bottom ---------- */
+/* ---------- how credits work: one panel; each half shows a run travelling its steps to one coin ---------- */
 .cr{margin-top:44px;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35)}
 .cr-row{display:grid;grid-template-columns:1fr 1fr}
-.cr-c{padding:30px 34px 32px;transition:background .4s var(--soft)}
+.cr-c{display:flex;flex-direction:column;padding:32px 34px 30px;transition:background .4s var(--soft)}
 .cr-c+.cr-c{border-left:1px solid #EEF1F4}
-.cr-c:hover{background:#FBFCFE}
-.cr-top{display:flex;align-items:flex-end;justify-content:space-between}
 .cr-n{display:flex;align-items:baseline;gap:9px}
-.cr-n b{font-size:60px;line-height:60px;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.cr-n b{font-size:56px;line-height:58px;font-weight:800;letter-spacing:-.045em;color:var(--ink)}
 .cr-n span{font-size:15px;font-weight:650;color:var(--sub)}
 .cr-c.adv .cr-n b{color:var(--blue)}
-.cr-m{display:flex;gap:5px;margin-bottom:10px}
-.cr-m i{width:26px;height:8px;border-radius:4px;background:#EDF0F4}
-.cr-m i.on{background:var(--blue)}
-.cr-c:not(.adv) .cr-m i.on{background:#7FA6F3}
-.cr-c h3{margin-top:22px;font-size:18px;line-height:26px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
+.cr-c h3{margin-top:18px;font-size:18px;line-height:26px;font-weight:750;letter-spacing:-.02em;color:var(--ink)}
 .cr-c p{margin-top:6px;font-size:15px;line-height:24px;color:var(--body)}
-.cr-safe{padding:24px 34px 28px;border-top:1px solid #EEF1F4;background:#FAFBFC}
+.cr-run{position:relative;margin-top:auto;padding-top:26px;display:flex;align-items:center;gap:8px}
+.cr-rail{position:absolute;left:12px;right:18px;bottom:17px;height:2px;border-radius:1px;background:#E8ECF1}
+.cr-rail>i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(37,99,235,.35),var(--blue));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.cr-dot{position:absolute;left:12px;bottom:14px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.16),0 0 14px 2px rgba(37,99,235,.45);opacity:0;transition:opacity .3s var(--soft);z-index:2}
+.cr-run.go .cr-dot{opacity:1}
+.cr-run span{position:relative;z-index:1;height:30px;display:inline-flex;align-items:center;padding:0 11px;border-radius:9px;background:#fff;white-space:nowrap;
+  font-size:12.5px;font-weight:650;color:var(--sub);box-shadow:inset 0 0 0 1px #E4E7EC,0 1px 2px rgba(16,24,40,.04);transition:color .3s var(--soft),box-shadow .3s var(--soft),background .3s var(--soft),transform .45s var(--out)}
+.cr-run span.on{color:var(--blue);background:#F3F7FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.35),0 6px 14px -8px rgba(37,99,235,.5);transform:translateY(-2px)}
+.cr-coin{position:relative;z-index:1;margin-left:auto;flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:15px;font-weight:800;color:var(--blue);background:#EEF4FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.22);transition:box-shadow .3s var(--soft)}
+.cr-c.adv .cr-coin{color:#fff;background:var(--blue);box-shadow:0 8px 18px -8px rgba(37,99,235,.7)}
+.cr-coin.ping{animation:coin .5s var(--out)}
+@keyframes coin{40%{transform:scale(1.16)}}
+.cr-coin.on{box-shadow:inset 0 0 0 1px rgba(37,99,235,.22),0 0 0 6px rgba(37,99,235,.12)}
+.cr-c.adv .cr-coin.on{box-shadow:0 8px 18px -8px rgba(37,99,235,.7),0 0 0 6px rgba(37,99,235,.16)}
+.cr-safe{padding:26px 34px 30px;border-top:1px solid #EEF1F4;background:#FAFBFC}
 .cr-safe h4{display:flex;align-items:center;gap:9px;font-size:15px;line-height:20px;font-weight:750;color:var(--ink)}
 .cr-safe h4 svg{width:20px;height:20px}
-.cr-safe ul{list-style:none;margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr)}
-.cr-safe li{display:flex;gap:12px;font-size:14px;line-height:22px;color:var(--body);padding-right:28px}
-.cr-safe li+li{padding-left:28px;border-left:1px solid #EAEDF1}
-.cr-safe li>svg{flex:none;width:19px;height:19px;margin-top:2px}
-.cr-safe li b{color:var(--ink)}
+.cr-safe ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cr-safe li{display:flex;gap:14px;padding:16px 18px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E9ECF1;font-size:14px;line-height:22px;color:var(--body)}
+.sf-i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#F2F6FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.14)}
+.sf-i svg{width:19px;height:19px}
+.cr-safe li b{display:block;margin-bottom:3px;font-size:14.5px;line-height:21px;color:var(--ink)}
 
-/* ---------- enterprise: a calm dark glass band, kept for the package details ---------- */
-.pp-ent{position:relative;overflow:hidden;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 20px 20px 22px;border-radius:22px;
-  background:linear-gradient(100deg,#0B1322,#101B33 60%,#0D1630);box-shadow:0 30px 60px -40px rgba(12,20,36,.7)}
-.pp-ent::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.11) 1px,transparent 1.2px) 0 0/16px 16px;-webkit-mask:linear-gradient(90deg,transparent 25%,#000 85%);mask:linear-gradient(90deg,transparent 25%,#000 85%)}
-.pp-ent::after{content:'';position:absolute;left:-80px;top:-110px;width:420px;height:280px;pointer-events:none;background:radial-gradient(closest-side,rgba(37,99,235,.5),rgba(37,99,235,0))}
-.pp-ent>.sheen{background:radial-gradient(300px 160px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
-.pp-ent>.spot{background:radial-gradient(200px 120px at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.6),rgba(255,255,255,0) 70%)}
-.pe-l{display:flex;align-items:center;gap:14px}
-.pe-l img{width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.pe-l h3{font-size:20px;font-weight:750;letter-spacing:-.02em;color:#fff}
+/* ---------- enterprise: a light Quotix-blue band, kept for the package details ---------- */
+.pp-ent{position:relative;overflow:hidden;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:116px;padding:26px 28px 26px 28px;border-radius:22px;
+  background:linear-gradient(100deg,#F5F8FF 0%,#EDF3FF 55%,#E3ECFF 100%);box-shadow:0 0 0 1px rgba(37,99,235,.16),0 30px 60px -46px rgba(37,99,235,.5)}
+.pp-ent::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(37,99,235,.2) .9px,transparent 1.4px) 0 0/16px 16px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 90%);mask:linear-gradient(90deg,transparent 30%,#000 90%)}
+.pp-ent::after{content:'';position:absolute;right:-160px;top:-200px;width:760px;height:520px;pointer-events:none;background:radial-gradient(closest-side,rgba(96,165,250,.18),rgba(96,165,250,0))}
+.pe-l{display:flex;align-items:center;gap:16px}
+.pe-i{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(37,99,235,.14),0 10px 22px -12px rgba(37,99,235,.45)}
+.pe-i img{width:30px;height:30px}
+.pe-l h3{font-size:24px;line-height:30px;font-weight:750;letter-spacing:-.025em;color:var(--ink)}
+.pp-ent .btn{position:relative;z-index:1}
 
-/* ---------- add-ons ---------- */
+/* ---------- add-ons: each card opens with a small picture of what it adds; pointing at the card plays it ---------- */
 .pp-ad{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.adc{padding:24px 24px 26px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
-.ad-i{display:grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border-radius:13px;background:#F2F6FF;box-shadow:inset 0 0 0 1px rgba(37,99,235,.14);transition:transform .6s var(--out)}
-.adc:hover .ad-i{transform:scale(1.06) rotate(-3deg)}
-.ad-i svg{width:21px;height:21px}
+.adc{display:flex;flex-direction:column;padding:14px 14px 24px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #E6E9EE,0 30px 60px -48px rgba(16,24,40,.35);transition:box-shadow .5s var(--soft),transform .6s var(--out)}
+.adc:hover{transform:translateY(-3px);box-shadow:0 0 0 1px #DCE2EA,0 34px 60px -38px rgba(16,24,40,.38)}
+.adc>:not(.ad-v):not(.spot){margin-left:12px;margin-right:12px}
+.ad-v{position:relative;height:112px;margin-bottom:20px;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;
+  background-color:#F7F9FC;background-image:radial-gradient(circle,#DCE2EA .9px,transparent 1.2px);background-size:14px 14px;box-shadow:inset 0 0 0 1px #EDF0F4}
 .adc h3{font-size:16.5px;line-height:24px;font-weight:750;letter-spacing:-.015em;color:var(--ink)}
-.ad-p{margin-top:8px;font-size:32px;line-height:38px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.ad-p{margin-top:6px;font-size:30px;line-height:36px;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
 .ad-p span{font-size:14px;font-weight:600;letter-spacing:0;color:var(--sub)}
-.ad-on{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.adc p{margin-top:10px;font-size:14.5px;line-height:23px;color:var(--body)}
+.ad-on{order:9;margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ad-on span{font-size:12px;font-weight:600;color:var(--mute);margin-right:2px}
 .ad-on i{font-style:normal;height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:12px;background:#F2F6FF;color:var(--blue);font-size:12px;font-weight:700}
-.adc p{margin-top:14px;padding-top:14px;border-top:1px solid #EEF1F4;font-size:14.5px;line-height:23px;color:var(--body)}
+/* top-up: the month's credits are nearly spent; a pack extends the bar */
+.v1-bar{position:relative;display:flex;width:78%;height:14px;border-radius:7px;background:#E9EDF2;box-shadow:inset 0 1px 2px rgba(16,24,40,.06)}
+.v1-bar .u{width:74%;border-radius:7px 0 0 7px;background:linear-gradient(90deg,#93B4F6,#2563EB);transition:width .8s var(--out)}
+.v1-bar .a{position:relative;width:0;margin-left:2px;border-radius:0 7px 7px 0;background:repeating-linear-gradient(135deg,#60A5FA 0 5px,#93C5FD 5px 10px);transition:width .8s var(--out) .1s}
+.v1-bar .a em{position:absolute;right:-6px;bottom:calc(100% + 10px);padding:3px 8px;border-radius:8px;background:#fff;font-style:normal;font-size:12px;font-weight:750;color:var(--blue);white-space:nowrap;
+  box-shadow:0 0 0 1px rgba(37,99,235,.2),0 8px 16px -10px rgba(16,24,40,.35);opacity:0;transform:translateY(6px);transition:opacity .35s var(--soft) .35s,transform .6s var(--out) .35s}
+.adc:hover .v1-bar .u{width:62%}
+.adc:hover .v1-bar .a{width:22%}
+.adc:hover .v1-bar .a em{opacity:1;transform:none}
+/* engines and workspaces: the next one joins the row */
+.ad-v.v2,.ad-v.v3{gap:0}
+.ad-v.v3{gap:8px}
+.ad-v>i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #E4E7EC,0 8px 16px -12px rgba(16,24,40,.3);transition:all .55s var(--out)}
+.ad-v>i svg{width:20px;height:20px}
+.ad-v.v3>i{width:34px;height:34px;border-radius:10px}.ad-v.v3>i svg{width:17px;height:17px}
+.ad-v.v2>b{width:18px;height:2px;background:#CBD3DE;transition:all .55s var(--out)}
+.ad-v>i.nx{background:transparent;box-shadow:inset 0 0 0 1.5px #C9D1DC;border:0;opacity:.75;filter:grayscale(1)}
+.ad-v>i.nx svg{opacity:.45}
+.ad-v.v2>b.nx{background:repeating-linear-gradient(90deg,#C9D1DC 0 3px,transparent 3px 6px)}
+.adc:hover .ad-v>i.nx{background:#fff;opacity:1;filter:none;transform:translateY(-4px);box-shadow:0 0 0 1.5px var(--blue),0 14px 22px -12px rgba(37,99,235,.55)}
+.adc:hover .ad-v>i.nx svg{opacity:1}
+.adc:hover .ad-v.v2>b.nx{background:var(--blue)}
 
 /* ---------- agency pool diagram ---------- */
 .pool{margin-top:44px;padding:32px 36px 34px;border-radius:24px;background-color:#FBFCFD;
@@ -962,6 +998,12 @@ body.pp-page .more{top:0}
 .pl-w path.dash{stroke-dasharray:5 5}
 .pool.focus .pl-w path:not(.hot){opacity:.35}
 .pl-w path.hot{stroke:var(--hc,#2563EB);stroke-width:2.4}
+.pl-w path.fl{stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:12 88;stroke-dashoffset:100;opacity:0;transition:opacity .6s var(--soft),stroke-width .3s var(--soft);animation:plf 2.6s cubic-bezier(.45,0,.55,1) infinite}
+.pool.in .pl-w path.fl{opacity:.9}
+.pool.focus .pl-w path.fl:not(.hot){opacity:.12}
+.pl-w path.fl.hot{stroke-width:3.2;animation-duration:1.3s}
+@keyframes plf{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.pl-w path.fl{animation:none;display:none}}
 .pl-ws{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .pws{padding:18px 20px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #E4E7EC,0 20px 40px -30px rgba(16,24,40,.3);transition:box-shadow .4s var(--soft),transform .5s var(--out),opacity .35s var(--soft);cursor:default}
 .pws:hover{transform:translateY(-3px);box-shadow:0 0 0 1.5px var(--c,#C9D1DC),0 24px 40px -26px rgba(16,24,40,.35)}
@@ -995,11 +1037,6 @@ body.pp-page .more{top:0}
 .tr i{font-style:normal;color:var(--mute)}
 .tr.sc span:nth-child(n+2){color:var(--ink);font-weight:600}
 .tr.on span:nth-child(4) b{color:var(--blue)}
-/* add-ons: the icon sits plain beside the title */
-.ad-i{width:auto;height:auto;margin:0 0 14px;background:none;box-shadow:none;display:block}
-.ad-i svg{width:22px;height:22px}
-.adc:hover .ad-i{transform:none}
-.crc:hover,.adc:hover{transform:translateY(-3px)}
 
 </style>
 </head>
@@ -1120,8 +1157,8 @@ body.pp-page .more{top:0}
 
     <!-- space for the enterprise package (details to come) -->
     <div class="pp-ent sr" id="enterprise">
-      <div class="pe-l"><img src="assets/mark.png" alt=""><h3>Enterprise</h3></div>
-      <span class="btn w">Contact Sales</span>
+      <div class="pe-l"><span class="pe-i"><img src="assets/mark.png" alt=""></span><h3>Enterprise</h3></div>
+      <span class="btn p">Contact Sales</span>
     </div>
   </section>
 
@@ -1131,22 +1168,26 @@ body.pp-page .more{top:0}
     <div class="cr sr">
       <div class="cr-row">
         <div class="cr-c lbox">
-          <div class="cr-top"><div class="cr-n"><b>1</b><span>Credit</span></div><div class="cr-m" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+          <div class="cr-n"><b>1</b><span>Credit</span></div>
           <h3>Standard Execution</h3>
           <p class="lp">Formulas, conditional if/then branching, basic pricing rules, REST API calls, and MCP tool executions.</p>
+          <div class="cr-run" aria-hidden="true"><i class="cr-rail"><i></i></i><i class="cr-dot"></i>
+            <span>Formulas</span><span>If/then</span><span>Rules</span><span>REST API</span><span>MCP</span><b class="cr-coin">1</b></div>
         </div>
         <div class="cr-c adv lbox">
-          <div class="cr-top"><div class="cr-n"><b>3</b><span>Credits Flat</span></div><div class="cr-m" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="cr-n"><b>3</b><span>Credits Flat</span></div>
           <h3>Advanced Execution</h3>
           <p class="lp">Any engine using CSV lookup tables, shared global variables, approval workflows (Needs Approval), or policy guardrails—always capped at 3 credits flat per run, no matter how many advanced features fire together.</p>
+          <div class="cr-run" aria-hidden="true"><i class="cr-rail"><i></i></i><i class="cr-dot"></i>
+            <span>CSV lookup</span><span>Global variables</span><span>Approval</span><span>Guardrails</span><b class="cr-coin">3</b></div>
         </div>
       </div>
       <div class="cr-safe">
         <h4><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm-34.32,69.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></svg>Zero-Surprise Billing Safeguards:</h4>
         <ul>
-          <li><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg><div class="lp"><b>0 credits</b> for Draft/Sandbox tests and failed executions (1 credit for production replays).</div></li>
-          <li><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg><div class="lp"><b>Idempotency protection:</b> Retries with the same idempotency key never double-charge.</div></li>
-          <li><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg><div class="lp"><b>Opt-in overages ($15 / 1,000 credits):</b> Alerts fire at 80% and 100% usage, hard spending caps are built in, and we never auto-upgrade your tier without your approval.</div></li>
+          <li><span class="sf-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg></span><div class="lp"><b>0 credits</b> for Draft/Sandbox tests and failed executions (1 credit for production replays).</div></li>
+          <li><span class="sf-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg></span><div class="lp"><b>Idempotency protection:</b> Retries with the same idempotency key never double-charge.</div></li>
+          <li><span class="sf-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg></span><div class="lp"><b>Opt-in overages ($15 / 1,000 credits):</b> Alerts fire at 80% and 100% usage, hard spending caps are built in, and we never auto-upgrade your tier without your approval.</div></li>
         </ul>
       </div>
     </div>
@@ -1156,13 +1197,13 @@ body.pp-page .more{top:0}
   <section class="sec pp-adds" id="addons">
     <div class="sh"><h2 class="sr">Recommended Add-Ons</h2></div>
     <div class="pp-ad">
-      <div class="adc lbox sr"><span class="ad-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M184,89.57V84c0-25.08-37.83-44-88-44S8,58.92,8,84v40c0,20.89,26.25,37.49,64,42.46V172c0,25.08,37.83,44,88,44s88-18.92,88-44V132C248,111.3,222.58,94.68,184,89.57ZM232,132c0,13.22-30.79,28-72,28-3.73,0-7.43-.13-11.08-.37C170.49,151.77,184,139,184,124V105.74C213.87,110.19,232,122.27,232,132ZM72,150.25V126.46A183.74,183.74,0,0,0,96,128a183.74,183.74,0,0,0,24-1.54v23.79A163,163,0,0,1,96,152,163,163,0,0,1,72,150.25Zm96-40.32V124c0,8.39-12.41,17.4-32,22.87V123.5C148.91,120.37,159.84,115.71,168,109.93ZM96,56c41.21,0,72,14.78,72,28s-30.79,28-72,28S24,97.22,24,84,54.79,56,96,56ZM24,124V109.93c8.16,5.78,19.09,10.44,32,13.57v23.37C36.41,141.4,24,132.39,24,124Zm64,48v-4.17c2.63.1,5.29.17,8,.17,3.88,0,7.67-.13,11.39-.35A121.92,121.92,0,0,0,120,171.41v23.46C100.41,189.4,88,180.39,88,172Zm48,26.25V174.4a179.48,179.48,0,0,0,24,1.6,183.74,183.74,0,0,0,24-1.54v23.79a165.45,165.45,0,0,1-48,0Zm64-3.38V171.5c12.91-3.13,23.84-7.79,32-13.57V172C232,180.39,219.59,189.4,200,194.87Z"/></svg></span><h3>Extra Credit Top-Up Pack</h3><div class="ad-p">$15 <span>/ 1,000 credits</span></div>
+      <div class="adc lbox sr"><div class="ad-v v1" aria-hidden="true"><div class="v1-bar"><i class="u"></i><i class="a"><em>+1,000</em></i></div></div><h3>Extra Credit Top-Up Pack</h3><div class="ad-p">$15 <span>/ 1,000 credits</span></div>
         <div class="ad-on"><span>Available on</span><i>Starter</i><i>Pro</i><i>Agency</i></div>
         <p class="lp">Lets users buy extra capacity mid-month (or opt into auto-top-ups) without bumping up a whole tier.</p></div>
-      <div class="adc lbox sr" style="--d:80ms"><span class="ad-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg></span><h3>Extra Active Pricing Engine</h3><div class="ad-p">$20 <span>/ mo per engine</span></div>
+      <div class="adc lbox sr" style="--d:80ms"><div class="ad-v v2" aria-hidden="true"><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg></i><b></b><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg></i><b></b><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg></i><b class="nx"></b><i class="nx"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg></i></div><h3>Extra Active Pricing Engine</h3><div class="ad-p">$20 <span>/ mo per engine</span></div>
         <div class="ad-on"><span>Available on</span><i>Starter</i><i>Pro</i></div>
         <p class="lp">Lets a builder run a 2nd or 4th live pricing graph without jumping to the next plan.</p></div>
-      <div class="adc lbox sr" style="--d:160ms"><span class="ad-i"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></span><h3>Extra Isolated Workspace</h3><div class="ad-p">$25 <span>/ mo per workspace</span></div>
+      <div class="adc lbox sr" style="--d:160ms"><div class="ad-v v3" aria-hidden="true"><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></i><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></i><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></i><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></i><i><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></i><i class="nx"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></i></div><h3>Extra Isolated Workspace</h3><div class="ad-p">$25 <span>/ mo per workspace</span></div>
         <div class="ad-on"><span>Available on</span><i>Agency Base (5 ws)</i></div>
         <p class="lp">Bridges the gap between 5 workspaces ($299) and 25 workspaces ($499) for agencies with 6–12 clients.</p></div>
     </div>
@@ -1174,7 +1215,7 @@ body.pp-page .more{top:0}
     <div class="pool sr" id="pool">
       <div class="pl-org"><span class="pl-ic"><svg viewBox="0 0 256 256" style="fill:var(--blue)"><path d="M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z"/></svg></span><div><b>Agency Organization</b><span>10,000 Pooled Credits / mo</span></div>
         <div class="pl-bar" id="plBar"><i style="--w:35%;--c:#0B84C6"></i><i style="--w:20%;--c:#8A3FD9"></i><i style="--w:15%;--c:#0E8F84"></i><i class="rest" style="--w:30%"></i></div></div>
-      <svg class="pl-w" id="plW" viewBox="0 0 1040 70" preserveAspectRatio="none" aria-hidden="true"><path d="M520 0 C520 40 130 30 130 70"/><path d="M520 0 C520 40 390 30 390 70"/><path d="M520 0 C520 40 650 30 650 70"/><path class="dash" d="M520 0 C520 40 910 30 910 70"/></svg>
+      <svg class="pl-w" id="plW" viewBox="0 0 1040 70" preserveAspectRatio="none" aria-hidden="true"><path class="wb" d="M520 0 C520 40 130 30 130 70"/><path class="wb" d="M520 0 C520 40 390 30 390 70"/><path class="wb" d="M520 0 C520 40 650 30 650 70"/><path class="wb dash" d="M520 0 C520 40 910 30 910 70"/><path class="fl" pathLength="100" style="--c:#0B84C6" d="M520 0 C520 40 130 30 130 70"/><path class="fl" pathLength="100" style="--c:#8A3FD9;animation-delay:-.9s" d="M520 0 C520 40 390 30 390 70"/><path class="fl" pathLength="100" style="--c:#0E8F84;animation-delay:-1.7s" d="M520 0 C520 40 650 30 650 70"/></svg>
       <div class="pl-ws">
         <div class="pws" data-k="0" style="--c:#0B84C6;--w:35%"><span>Client Workspace A</span><b>HVAC</b><div class="pws-bar"><i></i></div><em>3,500 credits used</em></div>
         <div class="pws" data-k="1" style="--c:#8A3FD9;--w:20%"><span>Client Workspace B</span><b>Cleaning</b><div class="pws-bar"><i></i></div><em>2,000 credits used</em></div>
@@ -1917,9 +1958,9 @@ if(document.getElementById('ppGrid')){
 
   /* liquid glass, the nav capsule's recipe: a lens map sized to the element bends what is behind it (flat face, steep rim),
      each colour channel bends a little differently at the rim, and a light frost can be added */
-  function makeGlass(id,el,o={}){const k=o.k||2,B=o.B||12,RIM=o.RIM||8,MAX=o.MAX||16,Z=o.Z??.08,BLUR=o.blur||0;let maps=[],key='',s=0,t=0,raf=0;
+  function makeGlass(id,el,o={}){const k=o.k||2,B=o.B||12,RIM=o.RIM||8,MAX=o.MAX||16,Z=o.Z??.08,BLUR=o.blur||0,OBB=!!o.obb;let maps=[],key='',s=0,t=0,raf=0,F=1;
     const build=()=>{const W=Math.round(el.offsetWidth),H=Math.round(el.offsetHeight);if(!W||!H)return false;
-      if(key===W+'x'+H&&document.getElementById(id))return true;key=W+'x'+H;const old=document.getElementById(id);if(old)old.remove();
+      const old=document.getElementById(id);if(old&&(OBB||key===W+'x'+H))return true;key=W+'x'+H;if(old)old.remove();
       const R=Math.min(H/2,W/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)||12),cw=W*k,ch=H*k,cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
       const x=cv.getContext('2d'),im=x.createImageData(cw,ch),d=im.data;
       for(let j=0;j<ch;j++)for(let i=0;i<cw;i++){const px=(i+.5)/k,py=(j+.5)/k;
@@ -1931,18 +1972,37 @@ if(document.getElementById('ppGrid')){
         const u=Math.min(1,Math.max(0,1-inn/B)),m=RIM*(1-Math.sqrt(Math.max(0,1-u*u)));
         let dx=-nx*m-(px-W/2)*Z*(H/W),dy=-ny*m-(py-H/2)*Z;dx=Math.max(-1,Math.min(1,dx/MAX));dy=Math.max(-1,Math.min(1,dy/MAX));
         const q=(j*cw+i)*4;d[q]=Math.round(128+127*dx);d[q+1]=Math.round(128+127*dy);d[q+2]=128;d[q+3]=255}
-      x.putImageData(im,0,0);
+      x.putImageData(im,0,0);F=OBB?1/W:1;
       const NS='http://www.w3.org/2000/svg',f=document.createElementNS(NS,'filter'),A=(e,a)=>{for(const kk in a)e.setAttribute(kk,a[kk]);return e},add=(tg,a)=>f.appendChild(A(document.createElementNS(NS,tg),a));
-      A(f,{id,x:0,y:0,width:W,height:H,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
-      add('feImage',{href:cv.toDataURL(),x:0,y:0,width:W,height:H,preserveAspectRatio:'none',result:'map'});
-      add('feGaussianBlur',{in:'SourceGraphic',stdDeviation:BLUR||.35,result:'src'});maps=[];
+      const U=OBB?{x:0,y:0,width:1,height:1,filterUnits:'objectBoundingBox',primitiveUnits:'objectBoundingBox'}:{x:0,y:0,width:W,height:H,filterUnits:'userSpaceOnUse',primitiveUnits:'userSpaceOnUse'};
+      A(f,{id,...U,'color-interpolation-filters':'sRGB'});
+      add('feImage',{href:cv.toDataURL(),x:0,y:0,width:U.width,height:U.height,preserveAspectRatio:'none',result:'map'});
+      const bl=BLUR||.35;if(o.flat){add('feFlood',{'flood-color':o.flat,result:'fl'});add('feComposite',{in:'SourceGraphic',in2:'fl',operator:'over',result:'sg'})}add('feGaussianBlur',{in:o.flat?'sg':'SourceGraphic',stdDeviation:OBB?`${(bl/W).toFixed(5)} ${(bl/H).toFixed(5)}`:bl,result:'src'});maps=[];
       [['R','1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'],['G','0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'],['B','0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0']].forEach(([c,mx])=>{
-        maps.push(add('feDisplacementMap',{in:'src',in2:'map',scale:s.toFixed(2),xChannelSelector:'R',yChannelSelector:'G',result:'d'+c}));add('feColorMatrix',{in:'d'+c,type:'matrix',values:mx,result:'c'+c})});
+        maps.push(add('feDisplacementMap',{in:'src',in2:'map',scale:(s*F).toFixed(5),xChannelSelector:'R',yChannelSelector:'G',result:'d'+c}));add('feColorMatrix',{in:'d'+c,type:'matrix',values:mx,result:'c'+c})});
       add('feComposite',{in:'cR',in2:'cG',operator:'arithmetic',k2:1,k3:1,result:'rg'});add('feComposite',{in:'rg',in2:'cB',operator:'arithmetic',k2:1,k3:1,result:'rgb'});
       add('feColorMatrix',{in:'rgb',type:'saturate',values:o.sat||1.4});document.getElementById('lgdefs').appendChild(f);
       el.style.backdropFilter='none';el.offsetWidth;el.style.backdropFilter='';return true};
-    const tick=()=>{s+=(t-s)*.14;const v=Math.abs(t-s)<.05?t:s;maps.forEach((m,i)=>m.setAttribute('scale',(v*[1,.94,.88][i]).toFixed(2)));raf=v===t?0:requestAnimationFrame(tick)};
+    const tick=()=>{s+=(t-s)*.14;const v=Math.abs(t-s)<.05?t:s;maps.forEach((m,i)=>m.setAttribute('scale',(v*F*[1,.94,.88][i]).toFixed(OBB?5:2)));raf=v===t?0:requestAnimationFrame(tick)};
     return{build,to(v,inst){build();t=v;if(inst){s=v;tick();return}if(!raf)raf=requestAnimationFrame(tick)}}}
+  /* liquid motion: each end of the lens is its own spring. The leading end runs ahead, the trailing end catches up,
+     so the lens stretches into the move and thins like a drop, then settles with a small wobble */
+  function liquid(el,o){const X=o.ax==='x';let a=null,b=null,va=0,vb=0,ta=0,tb=0,raf=0,last=0,dir=0;
+    const draw=()=>{const s0=tb-ta,s=b-a,q=Math.max(-.3,Math.min(.8,s/s0-1)),c=Math.max(o.cmin??0,o.c0+q*o.cq);
+      if(X){el.style.left=a.toFixed(2)+'px';el.style.width=s.toFixed(2)+'px';el.style.top=c.toFixed(2)+'px';el.style.bottom=c.toFixed(2)+'px'}
+      else{el.style.top=a.toFixed(2)+'px';el.style.height=s.toFixed(2)+'px';el.style.left=c.toFixed(2)+'px';el.style.right=c.toFixed(2)+'px'}
+      if(o.frame)o.frame(q)};
+    const K1=o.k1||420,K2=o.k2||170,D1=2*Math.sqrt(K1)*(o.z1||.62),D2=2*Math.sqrt(K2)*(o.z2||.7);
+    const step=t=>{const dt=last?Math.min(.033,(t-last)/1000):.016;last=t;
+      const ka=dir<0?K1:K2,da=dir<0?D1:D2,kb=dir>0?K1:K2,db=dir>0?D1:D2;
+      va+=(ka*(ta-a)-da*va)*dt;a+=va*dt;vb+=(kb*(tb-b)-db*vb)*dt;b+=vb*dt;
+      const s0=tb-ta;if(b-a<s0*.55){const m=(a+b)/2;a=m-s0*.275;b=m+s0*.275}
+      // the track's ends are walls: the drop presses into them instead of passing through
+      if(o.hi){const H=o.hi();if(b>H){b=H+(b-H)*.2;if(vb>0)vb*=.5}}if(o.lo!=null&&a<o.lo){a=o.lo+(a-o.lo)*.2;if(va<0)va*=.5}
+      if(Math.abs(va)+Math.abs(vb)<6&&Math.abs(ta-a)+Math.abs(tb-b)<.5){a=ta;b=tb;va=vb=0;draw();raf=0;last=0;if(o.done)o.done();return}
+      draw();raf=requestAnimationFrame(step)};
+    return{to(A,B,inst){ta=A;tb=B;if(inst||a===null||REDUCED){cancelAnimationFrame(raf);raf=0;a=A;b=B;va=vb=0;draw();return}
+      dir=Math.sign((A+B)-(a+b));if(!raf){last=0;raf=requestAnimationFrame(step)}if(o.start)o.start()},get moving(){return!!raf}}}
   const ready=f=>(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(f,80));
 
   /* cards: the rim lights up nearest the pointer */
@@ -1955,18 +2015,18 @@ if(document.getElementById('ppGrid')){
      a glass lens rests on today's price and, while it travels, bends the prices it passes over */
   {const of=$('offer'),gl=of.querySelector('.lgl'),spec=of.querySelector('.lspec'),dots=of.querySelector('.of-dots'),panel=$('ofGlass'),
      ol=$('poS'),lens=ol.querySelector('.lens'),ls=[...ol.querySelectorAll('li')];
-    const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1.55}),lg=makeGlass('lgLens',lens,{k:2,B:16,RIM:12,MAX:20,Z:.12,sat:1.35});
+    const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1.55}),lg=makeGlass('lgLens',lens,{k:2,B:22,RIM:14,MAX:22,Z:.04,sat:1.3,obb:true});
     const glassOn=()=>{if(pg.build()){gl.classList.add('on');pg.to(46,true)}};ready(glassOn);addEventListener('resize',()=>{glassOn();to(ol.querySelector('li.on'),true)});
     of.addEventListener('pointermove',e=>{const r=of.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5;
       dots.style.setProperty('--px',(-fx*16).toFixed(1)+'px');dots.style.setProperty('--py',(-fy*10).toFixed(1)+'px');
       const pr=panel.getBoundingClientRect();spec.style.setProperty('--gx',((e.clientX-pr.left)/scale).toFixed(1)+'px');spec.style.setProperty('--gy',((e.clientY-pr.top)/scale).toFixed(1)+'px');spec.style.setProperty('--go',1)});
     of.addEventListener('pointerleave',()=>{dots.style.setProperty('--px','0px');dots.style.setProperty('--py','0px');spec.style.setProperty('--go',0)});
     let gT=0;
+    const mv=liquid(lens,{ax:'x',c0:6,cq:16,cmin:2,lo:6,hi:()=>ol.clientWidth-6,k1:600,k2:300,z1:.65,z2:.72,
+      start(){clearTimeout(gT);if(lg.build()){lens.classList.add('lq');lg.to(20)}},
+      done(){lg.to(0);gT=setTimeout(()=>{if(!mv.moving)lens.classList.remove('lq')},320)}});
     const to=(li,inst)=>{if(!li)return;const was=ol.querySelector('li.on');ls.forEach(x=>x.classList.toggle('on',x===li));
-      const place=(inst)=>{const L=li.offsetLeft,R=ol.clientWidth-L-li.offsetWidth;lens.style.transition=inst?'none':'left .62s cubic-bezier(.5,0,.2,1),right .62s cubic-bezier(.5,0,.2,1),background-color .3s';lens.style.left=L+'px';lens.style.right=R+'px'};
-      if(inst||REDUCED||!lens.style.left){place(true);return}
-      if(was===li)return;
-      lens.classList.add('lq');lg.to(28);place(false);clearTimeout(gT);gT=setTimeout(()=>{lg.to(0);setTimeout(()=>lens.classList.remove('lq'),300)},680)};
+      if(was===li&&!inst)return;mv.to(li.offsetLeft,li.offsetLeft+li.offsetWidth,inst)};
     ls.forEach(li=>li.addEventListener('pointerenter',()=>to(li)));ol.addEventListener('pointerleave',()=>to(ls[0]));
     to(ls[0],true);ready(()=>to(ol.querySelector('li.on'),true))}
 
@@ -1981,10 +2041,13 @@ if(document.getElementById('ppGrid')){
   const open=dd=>{document.querySelectorAll('.dd.open').forEach(x=>x!==dd&&close(x));dd.classList.add('open');dd.querySelector('.dd-b').setAttribute('aria-expanded','true');dd._rest(true);dd._glass()};
   const close=dd=>{dd.classList.remove('open');dd.querySelector('.dd-b').setAttribute('aria-expanded','false');dd.querySelectorAll('.kb').forEach(x=>x.classList.remove('kb'))};
   function wire(dd,onPick){const b=dd.querySelector('.dd-b'),m=dd.querySelector('.dd-m'),gid='lgM'+(mi++),g=makeGlass(gid,m,{k:2,B:14,RIM:10,MAX:18,Z:.03,blur:5,sat:1.6});
-    dd._glass=()=>{if(g.build()){m.style.setProperty('--lgf',`url(#${gid})`);m.classList.add('lgx');g.to(22,true)}};
+    dd._glass=()=>{if(g.build()){m.style.setProperty('--lgf',`url(#${gid})`);m.classList.add('lgx');g.to(22,true)}lensOn()};
     const items=()=>[...m.querySelectorAll('li')];
-    const hl=()=>{let h=m.querySelector('.hl');if(!h){h=document.createElement('i');h.className='hl';h.setAttribute('aria-hidden','true');m.prepend(h)}return h};
-    const glide=(li,inst)=>{const h=hl();if(!li){h.classList.remove('on');return}h.classList.add('on');slideV(h,li.offsetTop,m.clientHeight-li.offsetTop-li.offsetHeight,inst)};
+    const h=document.createElement('i');h.className='hl';h.setAttribute('aria-hidden','true');m.prepend(h);
+    const hg=makeGlass(gid+'h',h,{k:2,B:12,RIM:9,MAX:14,Z:.045,sat:1.15,obb:true,flat:'#fff'}),
+      hm=liquid(h,{ax:'y',c0:6,cq:14,cmin:3,lo:6,hi:()=>m.clientHeight-6,k1:600,k2:280,z1:.62,z2:.7});
+    const glide=(li,inst)=>{if(!li){h.classList.remove('on');return}h.classList.add('on');hm.to(li.offsetTop,li.offsetTop+li.offsetHeight,inst)};
+    const lensOn=()=>{if(hg.build()){h.style.setProperty('--hlf',`url(#${gid}h)`);h.classList.add('lq');hg.to(16,true)}};
     dd._rest=inst=>glide(m.querySelector('li[aria-selected=true]'),inst);
     const pick=(li,quiet)=>{items().forEach(x=>x.setAttribute('aria-selected',x===li));b.querySelector('span').textContent=li.firstChild.textContent.trim();if(!quiet)onPick(li)};
     dd._pick=pick;
@@ -2004,7 +2067,7 @@ if(document.getElementById('ppGrid')){
   {const card=document.querySelector('.pc[data-plan="agency"]'),ws=card.querySelector('.dd[data-k="ws"]'),pool=card.querySelector('.dd[data-k="pool"]'),m=pool.querySelector('.dd-m'),
      from=card.querySelector('.from'),tt=$('tiers'),thl=tt.querySelector('.hl'),rows=[...tt.querySelectorAll('.tr[data-w]')];
     const S={w:'base',i:0};
-    const fill=w=>{m.replaceChildren(...AG[w].map(([c,p])=>{const li=document.createElement('li');li.dataset.v=p;li.append(n(c)+' credits');const em=document.createElement('em');em.textContent='$'+n(p)+'/mo';li.append(em);return li}))};
+    const fill=w=>{const h=m.querySelector('.hl');m.replaceChildren(...(h?[h]:[]),...AG[w].map(([c,p])=>{const li=document.createElement('li');li.dataset.v=p;li.append(n(c)+' credits');const em=document.createElement('em');em.textContent='$'+n(p)+'/mo';li.append(em);return li}))};
     const rowFor=()=>rows.find(r=>r.dataset.w===S.w&&+r.dataset.i===S.i);
     const glideRow=(r,inst)=>{thl.classList.add('on');slideV(thl,r.offsetTop,tt.clientHeight-r.offsetTop-r.offsetHeight,inst)};
     const restRow=inst=>{const r=rowFor();rows.forEach(x=>x.classList.toggle('on',x===r));glideRow(r,inst)};
@@ -2023,12 +2086,25 @@ if(document.getElementById('ppGrid')){
     tt.addEventListener('pointerleave',()=>restRow());
     apply('base',0,true);addEventListener('resize',()=>restRow(true));ready(()=>restRow(true))}
 
+  /* how credits work: a run travels the lane; every step it passes lights up, and the coin at the end keeps its value */
+  document.querySelectorAll('.cr-run').forEach(run=>{const half=run.closest('.cr-c'),rail=run.querySelector('.cr-rail'),dot=run.querySelector('.cr-dot'),coin=run.querySelector('.cr-coin'),chips=[...run.querySelectorAll('span')];
+    let busy=false,off=0;
+    const play=()=>{if(busy||REDUCED)return;busy=true;clearTimeout(off);run.classList.add('go');chips.forEach(c=>c.classList.remove('on'));coin.classList.remove('on');
+      const x0=rail.offsetLeft,x1=coin.offsetLeft+coin.offsetWidth/2,T=1500,t0=performance.now(),cx=chips.map(c=>c.offsetLeft+c.offsetWidth/2);let lit=0;
+      const f=t=>{const k=Math.min(1,(t-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=x0+(x1-x0)*e;
+        dot.style.transform=`translateX(${(x-x0).toFixed(1)}px)`;rail.style.setProperty('--p',((x-x0)/(x1-x0)).toFixed(4));
+        while(lit<cx.length&&x>=cx[lit]){chips[lit].classList.add('on');coin.classList.remove('ping');void coin.offsetWidth;coin.classList.add('ping');lit++}
+        if(k<1)requestAnimationFrame(f);else{coin.classList.add('on');off=setTimeout(()=>{run.classList.remove('go');chips.forEach(c=>c.classList.remove('on'));coin.classList.remove('on');rail.style.setProperty('--p',0);busy=false},1600)}};
+      requestAnimationFrame(f)};
+    half.addEventListener('pointerenter',play);
+    new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){setTimeout(play,500+(half.classList.contains('adv')?350:0));o.disconnect()}},{threshold:.6}).observe(run)});
+
   /* the pool diagram: pointing at a workspace lights its slice of the pool and its wire */
-  {const p=$('pool'),bar=[...$('plBar').children],wires=[...$('plW').children];
+  {const p=$('pool'),bar=[...$('plBar').children],wires=[...$('plW').querySelectorAll('.wb')],flows=[...$('plW').querySelectorAll('.fl')];
     if(REDUCED)p.classList.add('in');else new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){p.classList.add('in');o.disconnect()}},{threshold:.3}).observe(p);
     p.querySelectorAll('.pws').forEach(w=>{const k=+w.dataset.k,c=getComputedStyle(w).getPropertyValue('--c').trim()||'#94A3B8';
-      w.addEventListener('pointerenter',()=>{p.classList.add('focus');bar.forEach((b,i)=>b.classList.toggle('hot',i===k));wires.forEach((x,i)=>{x.classList.toggle('hot',i===k);x.style.setProperty('--hc',c)})});
-      w.addEventListener('pointerleave',()=>{p.classList.remove('focus');bar.forEach(b=>b.classList.remove('hot'));wires.forEach(x=>x.classList.remove('hot'))})})}
+      w.addEventListener('pointerenter',()=>{p.classList.add('focus');bar.forEach((b,i)=>b.classList.toggle('hot',i===k));wires.forEach((x,i)=>{x.classList.toggle('hot',i===k);x.style.setProperty('--hc',c)});flows.forEach((x,i)=>x.classList.toggle('hot',i===k))});
+      w.addEventListener('pointerleave',()=>{p.classList.remove('focus');bar.forEach(b=>b.classList.remove('hot'));wires.forEach(x=>x.classList.remove('hot'));flows.forEach(x=>x.classList.remove('hot'))})})}
 }
 
 function fit(){scale=Math.min(1,innerWidth/1440);const H=more.offsetTop+more.offsetHeight;document.getElementById('page').style.height=H+'px';
