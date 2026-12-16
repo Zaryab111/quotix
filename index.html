@@ -1281,7 +1281,7 @@ if(!REDUCED)document.querySelectorAll('.feat p,.lp').forEach(p=>{const box=p.clo
       const cs=[...part].map(ch=>{const s=document.createElement('span');s.className='cc';s.textContent=ch;w.appendChild(s);return{el:s,cx:0,cy:0,w:0,p:0}});
       lenses.push({lb:w,chars:cs,txt:part});chars.push(...cs);frag.appendChild(w)});
     n.replaceWith(frag)});
-  const base=getComputedStyle(p).color.match(/\d+/g).slice(0,3).map(Number),BL=[37,99,235];
+  const base=getComputedStyle(p).color.match(/\d+/g).slice(0,3).map(Number),BL=(.2126*base[0]+.7152*base[1]+.0722*base[2])/255>.6?[255,255,255]:[37,99,235];
   const L={x:0,y:0,tx:0,ty:0,k:0,tk:0,raf:0};let rows=[];
   const measure=()=>{const pr=p.getBoundingClientRect();chars.forEach(c=>{const r=c.el.getBoundingClientRect(),cs=getComputedStyle(c.el);
     const ml=parseFloat(cs.marginLeft)||0,mr=parseFloat(cs.marginRight)||0;c.p=parseFloat(cs.paddingLeft)||0;
