@@ -793,19 +793,14 @@ body.pp-page .more{top:0}
 .cardfx>:not(.spot){position:relative;z-index:1}
 
 /* ---------- launch offer: an iPhone-style liquid glass panel over a Quotix-blue backdrop ---------- */
-.pp-offer{position:relative;margin-top:44px;padding:22px;border-radius:30px;overflow:hidden;box-shadow:0 40px 80px -46px rgba(29,78,216,.75)}
-.of-wall{position:absolute;inset:0;background:linear-gradient(125deg,#17369A 0%,#1E4FD8 45%,#2563EB 75%,#2F6BEF 100%)}
+.pp-offer{position:relative;margin-top:44px;padding:22px;border-radius:30px;overflow:hidden;box-shadow:0 24px 48px -36px rgba(16,24,40,.35)}
+.of-wall{position:absolute;inset:0;background:#2563EB}
 .of-wall::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.045) 52px 53.5px)}
 .of-dots{position:absolute;inset:-24px;background:radial-gradient(circle,rgba(255,255,255,.2) .9px,rgba(255,255,255,0) 1.5px) 0 0/16px 16px;-webkit-mask:radial-gradient(120% 140% at 50% 50%,#000 30%,rgba(0,0,0,.35) 75%);mask:radial-gradient(120% 140% at 50% 50%,#000 30%,rgba(0,0,0,.35) 75%);}
-.of-wall>i[class^=of-b]{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform}
-.of-b1{left:-60px;top:-90px;width:380px;height:260px;background:#22D3EE;opacity:.32;animation:ofd1 16s ease-in-out infinite alternate}
-.of-b2{right:-40px;bottom:-120px;width:420px;height:280px;background:#8B7CF6;opacity:.34;animation:ofd2 19s ease-in-out infinite alternate}
-@keyframes ofd1{to{transform:translate(120px,40px) scale(1.15)}}
-@keyframes ofd2{to{transform:translate(-160px,-30px) scale(.9)}}
 .of-glass{position:relative;z-index:1;display:grid;grid-template-columns:270px 1fr;align-items:center;gap:22px;padding:18px 18px 18px 30px;border-radius:22px;color:#fff}
-.lgl{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:rgba(255,255,255,.12);
-  -webkit-backdrop-filter:blur(3px) saturate(1.5);backdrop-filter:blur(3px) saturate(1.5);
-  box-shadow:0 24px 50px -26px rgba(8,25,80,.7),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 0 34px rgba(255,255,255,.16)}
+.lgl{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.3)}
 .lgl.on{-webkit-backdrop-filter:url(#lgOffer);backdrop-filter:url(#lgOffer)}
 .lgl::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
   background:linear-gradient(105deg,#fff,rgba(255,255,255,.25) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 60%,rgba(255,255,255,.3) 80%,#fff);
@@ -1090,7 +1085,7 @@ body.pp-page .more{top:0}
     </div>
     <!-- launch offer: a liquid glass panel over a Quotix-blue backdrop -->
     <div class="pp-offer sr" id="offer" style="--d:180ms">
-      <div class="of-wall" aria-hidden="true"><i class="of-dots"></i><i class="of-b1"></i><i class="of-b2"></i></div>
+      <div class="of-wall" aria-hidden="true"><i class="of-dots"></i></div>
       <div class="of-glass" id="ofGlass">
         <i class="lgl" aria-hidden="true"></i>
         <div class="of-h"><span class="po-k"><i></i>Launch offer</span><b>Product Hunt Early Access</b></div>
@@ -2014,8 +2009,8 @@ if(document.getElementById('ppGrid')){
      a glass lens rests on today's price and, while it travels, bends the prices it passes over */
   {const of=$('offer'),gl=of.querySelector('.lgl'),
      ol=$('poS'),lens=ol.querySelector('.lens'),ls=[...ol.querySelectorAll('li')];
-    const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1.55}),lg=makeGlass('lgLens',lens,{k:2,B:22,RIM:14,MAX:22,Z:.04,sat:1.3,obb:true}),
-      lr=makeGlass('lgLensR',lens,{k:2,B:9,RIM:8,MAX:10,Z:0,sat:1.2,obb:true});
+    const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1}),lg=makeGlass('lgLens',lens,{k:2,B:22,RIM:14,MAX:22,Z:.04,sat:1,obb:true}),
+      lr=makeGlass('lgLensR',lens,{k:2,B:9,RIM:8,MAX:10,Z:0,sat:1,obb:true});
     const restGlass=()=>{if(lr.build()){lens.classList.add('rq');lr.to(14,true)}};
     const glassOn=()=>{if(pg.build()){gl.classList.add('on');pg.to(46,true)}};ready(glassOn);addEventListener('resize',()=>{glassOn();to(ol.querySelector('li.on'),true)});
     let gT=0;
