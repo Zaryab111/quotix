@@ -811,8 +811,6 @@ body.pp-page .more{top:0}
 .lgl::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
   background:linear-gradient(105deg,#fff,rgba(255,255,255,.25) 22%,rgba(255,255,255,0) 45%,rgba(255,255,255,0) 60%,rgba(255,255,255,.3) 80%,#fff);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.lspec{position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:var(--go,0);transition:opacity .6s var(--soft);
-  background:radial-gradient(260px 120px at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.30),rgba(255,255,255,0) 70%)}
 .po-k{display:inline-flex;align-items:center;gap:9px;font:700 11.5px/14px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.9)}
 .po-k i{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);animation:pok 2.4s var(--soft) infinite}
 @keyframes pok{50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
@@ -1093,7 +1091,7 @@ body.pp-page .more{top:0}
     <div class="pp-offer sr" id="offer" style="--d:180ms">
       <div class="of-wall" aria-hidden="true"><i class="of-dots"></i><i class="of-b1"></i><i class="of-b2"></i><i class="of-b3"></i></div>
       <div class="of-glass" id="ofGlass">
-        <i class="lgl" aria-hidden="true"></i><i class="lspec" aria-hidden="true"></i>
+        <i class="lgl" aria-hidden="true"></i>
         <div class="of-h"><span class="po-k"><i></i>Launch offer</span><b>Product Hunt Early Access</b></div>
         <ol class="po-s" id="poS"><i class="lens" aria-hidden="true"></i>
           <li class="on"><b>First 10 customers</b><strong>$29</strong><p>/month for the first 12 months.</p></li>
@@ -2013,14 +2011,13 @@ if(document.getElementById('ppGrid')){
 
   /* launch offer: a glass panel over a moving backdrop; the pointer tilts the backdrop under it and lights the glass;
      a glass lens rests on today's price and, while it travels, bends the prices it passes over */
-  {const of=$('offer'),gl=of.querySelector('.lgl'),spec=of.querySelector('.lspec'),dots=of.querySelector('.of-dots'),panel=$('ofGlass'),
+  {const of=$('offer'),gl=of.querySelector('.lgl'),dots=of.querySelector('.of-dots'),panel=$('ofGlass'),
      ol=$('poS'),lens=ol.querySelector('.lens'),ls=[...ol.querySelectorAll('li')];
     const pg=makeGlass('lgOffer',gl,{k:1,B:40,RIM:30,MAX:46,Z:.06,blur:.5,sat:1.55}),lg=makeGlass('lgLens',lens,{k:2,B:22,RIM:14,MAX:22,Z:.04,sat:1.3,obb:true});
     const glassOn=()=>{if(pg.build()){gl.classList.add('on');pg.to(46,true)}};ready(glassOn);addEventListener('resize',()=>{glassOn();to(ol.querySelector('li.on'),true)});
     of.addEventListener('pointermove',e=>{const r=of.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5;
-      dots.style.setProperty('--px',(-fx*16).toFixed(1)+'px');dots.style.setProperty('--py',(-fy*10).toFixed(1)+'px');
-      const pr=panel.getBoundingClientRect();spec.style.setProperty('--gx',((e.clientX-pr.left)/scale).toFixed(1)+'px');spec.style.setProperty('--gy',((e.clientY-pr.top)/scale).toFixed(1)+'px');spec.style.setProperty('--go',1)});
-    of.addEventListener('pointerleave',()=>{dots.style.setProperty('--px','0px');dots.style.setProperty('--py','0px');spec.style.setProperty('--go',0)});
+      dots.style.setProperty('--px',(-fx*16).toFixed(1)+'px');dots.style.setProperty('--py',(-fy*10).toFixed(1)+'px');});
+    of.addEventListener('pointerleave',()=>{dots.style.setProperty('--px','0px');dots.style.setProperty('--py','0px')});
     let gT=0;
     const mv=liquid(lens,{ax:'x',c0:6,cq:16,cmin:2,lo:6,hi:()=>ol.clientWidth-6,k1:600,k2:300,z1:.65,z2:.72,
       start(){clearTimeout(gT);if(lg.build()){lens.classList.add('lq');lg.to(20)}},
